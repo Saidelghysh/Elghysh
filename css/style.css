@@ -555,3 +555,63 @@ body{background:#080f1b;background-image:radial-gradient(ellipse at 48% 5%,rgba(
 .rare-track-icon{font-size:1.9rem;color:var(--gold-light)}
 .rare-track-card .rare-source{font-size:.68rem;color:var(--text-muted)}
 @media(max-width:760px){.memorial-dua{margin-top:12px}.home-radio-panel{order:0}}
+
+
+/* =========================================================
+   Refined home layout — compact dedication, daily wird
+   ========================================================= */
+.memorial-hero{
+  min-height:154px!important;height:auto;border-radius:16px;
+  margin:0 0 14px!important;
+  background-image:linear-gradient(90deg,rgba(5,10,18,.77),rgba(5,10,18,.38)),url('https://images.unsplash.com/photo-1519817650390-64a93db51149?auto=format&fit=crop&w=1500&q=85')!important;
+  background-position:center 56%!important;
+}
+.memorial-hero .hero-inner{min-height:154px;padding:18px 28px!important;justify-content:flex-start!important}
+.memorial-hero .hero-text{margin:0;max-width:720px;text-align:right}
+.memorial-hero .memorial-kicker{font-size:.82rem;margin-bottom:4px;color:#e8c98d}
+.memorial-hero .hero-text h2{font-size:1.25rem!important;margin:2px 0 5px;line-height:1.5}
+.memorial-hero .hero-text p{font-size:.83rem;line-height:1.7;margin:0;color:#e4dfd7}
+.memorial-hero .memorial-dua{margin-top:9px;padding:6px 17px;font-size:.78rem}
+.daily-wird{
+  display:flex;align-items:center;justify-content:space-between;gap:20px;
+  margin:0 0 18px;padding:16px 22px;border:1px solid rgba(201,166,106,.24);
+  background:linear-gradient(110deg,rgba(201,166,106,.10),rgba(17,29,44,.96) 48%);
+  border-radius:14px;direction:rtl;
+}
+.daily-wird-copy{min-width:0}
+.daily-eyebrow{font-size:.7rem;color:var(--gold);font-weight:700}
+.daily-wird-copy h2{font-size:1rem;color:var(--gold-light);margin:3px 0 6px}
+.daily-verse{font-size:1.12rem;line-height:1.8;color:#f5efe4;margin:0}
+.daily-verse-ref{font-size:.72rem;color:var(--text-muted)}
+.daily-wird-action{display:flex;flex-direction:column;align-items:center;gap:7px;min-width:165px}
+.daily-audio-btn{border:1px solid rgba(231,208,162,.55);border-radius:24px;background:rgba(201,166,106,.16);color:#f4dfb8;padding:10px 18px;font:inherit;font-size:.8rem;cursor:pointer;white-space:nowrap;transition:.2s}
+.daily-audio-btn:hover{background:rgba(201,166,106,.28);transform:translateY(-1px)}
+.daily-wird-action small{font-size:.62rem;line-height:1.5;text-align:center;color:var(--text-muted);max-width:190px}
+.sadaqa-panel{
+  display:flex!important;align-items:center;gap:10px;padding:11px 13px!important;
+  min-height:0!important;border-radius:12px;background:linear-gradient(125deg,rgba(201,166,106,.12),#101b29 72%)!important;
+}
+.sadaqa-ico{width:34px;height:34px;min-width:34px;display:grid;place-items:center;font-size:1rem;border-radius:50%;background:rgba(201,166,106,.14);color:var(--gold-light)}
+.sadaqa-panel h3{font-size:.82rem;margin:0 0 3px;color:var(--gold-light)}
+.sadaqa-dedication{font-size:.68rem;line-height:1.6;margin:0 0 5px;color:#c8c4bc}
+.sadaqa-btn{font-size:.68rem;padding:4px 11px;border-radius:20px}
+.quick-access{gap:12px}
+.quick-access a{min-height:156px;border-radius:13px}
+.quick-access a:nth-child(n+5){min-height:58px}
+.panel-block,.panel{border-radius:14px}
+.panel-block-head{margin-bottom:12px}
+.reciter-grid{gap:10px}
+.reciter-card{padding:9px;border-radius:12px}
+.reciter-avatar{aspect-ratio:1.45}
+#player-bar{box-shadow:0 8px 32px rgba(0,0,0,.32)}
+@media(max-width:760px){
+ .memorial-hero,.memorial-hero .hero-inner{min-height:145px!important}
+ .memorial-hero .hero-inner{padding:16px!important}
+ .memorial-hero .hero-text h2{font-size:1.05rem!important}
+ .daily-wird{align-items:stretch;flex-direction:column;padding:14px;gap:12px}
+ .daily-verse{font-size:1rem}
+ .daily-wird-action{align-items:flex-start;min-width:0}
+ .daily-wird-action small{text-align:right;max-width:none}
+ .sadaqa-panel{gap:8px}
+ .quick-access a{min-height:130px}
+}
