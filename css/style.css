@@ -615,3 +615,88 @@ body{background:#080f1b;background-image:radial-gradient(ellipse at 48% 5%,rgba(
  .sadaqa-panel{gap:8px}
  .quick-access a{min-height:130px}
 }
+
+
+/* Memorial dedication: move text to a clear side panel, not over the image centre */
+.memorial-hero{
+  position:relative;overflow:hidden;
+  background-image:linear-gradient(90deg,rgba(5,10,18,.08) 0%,rgba(5,10,18,.18) 43%,rgba(5,10,18,.88) 100%),url('https://images.unsplash.com/photo-1519817650390-64a93db51149?auto=format&fit=crop&w=1500&q=85')!important;
+  background-position:center 56%!important;
+}
+.memorial-hero .hero-inner{
+  justify-content:flex-start!important;
+  align-items:stretch!important;
+  padding:12px 18px!important;
+}
+.memorial-hero .hero-text{
+  position:relative;
+  width:min(390px,42%);
+  max-width:390px;
+  min-width:290px;
+  margin:0 0 0 auto!important;
+  padding:13px 20px 12px;
+  text-align:center!important;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  border:1px solid rgba(225,190,123,.58);
+  border-radius:13px;
+  background:linear-gradient(145deg,rgba(9,17,28,.91),rgba(17,25,35,.78));
+  box-shadow:0 8px 24px rgba(0,0,0,.25),inset 0 0 18px rgba(201,166,106,.07);
+  backdrop-filter:blur(3px);
+}
+.memorial-hero .hero-text:before,
+.memorial-hero .hero-text:after{
+  content:"۞";
+  position:absolute;
+  color:#e5c78e;
+  font-size:1rem;
+  line-height:1;
+  opacity:.9;
+}
+.memorial-hero .hero-text:before{top:7px;right:9px}
+.memorial-hero .hero-text:after{bottom:7px;left:9px}
+.memorial-hero .memorial-kicker{
+  font-family:"Amiri","Noto Naskh Arabic",serif;
+  font-size:1rem!important;
+  font-weight:700;
+  letter-spacing:.02em;
+  color:#f0d49e!important;
+  margin:0 0 5px!important;
+  text-shadow:0 1px 8px rgba(0,0,0,.8);
+}
+.memorial-hero .hero-text h2{
+  font-family:"Amiri","Noto Naskh Arabic",serif;
+  font-size:1.28rem!important;
+  font-weight:700;
+  line-height:1.65!important;
+  color:#fff0cf!important;
+  text-shadow:0 2px 9px rgba(0,0,0,.95);
+  margin:0 0 3px!important;
+}
+.memorial-hero .hero-text p{
+  font-family:"Amiri","Noto Naskh Arabic",serif;
+  font-size:.91rem!important;
+  font-weight:600;
+  color:#f5eee2!important;
+  text-shadow:0 1px 6px rgba(0,0,0,.9);
+}
+.memorial-hero .memorial-dua{
+  margin-top:8px!important;
+  padding:5px 20px!important;
+  min-width:125px;
+  justify-content:center;
+  border:1px solid #d9b875!important;
+  background:linear-gradient(110deg,rgba(201,166,106,.28),rgba(201,166,106,.12))!important;
+  color:#ffe8bb!important;
+  font-family:"Amiri","Noto Naskh Arabic",serif;
+  font-weight:700;
+  font-size:.88rem!important;
+  box-shadow:0 3px 12px rgba(0,0,0,.22);
+}
+@media(max-width:760px){
+ .memorial-hero{background-image:linear-gradient(90deg,rgba(5,10,18,.2),rgba(5,10,18,.74)),url('https://images.unsplash.com/photo-1519817650390-64a93db51149?auto=format&fit=crop&w=900&q=85')!important}
+ .memorial-hero .hero-inner{padding:10px!important;justify-content:flex-start!important}
+ .memorial-hero .hero-text{width:min(100%,320px);min-width:0;max-width:320px;margin:0 auto 0 0!important;padding:12px 16px}
+ .memorial-hero .memorial-kicker{font-size:.86rem!important}
+ .memorial-hero .hero-text h2{font-size:1.08rem!important}
+ .memorial-hero .hero-text p{font-size:.8rem!important}
+}
