@@ -31,30 +31,23 @@ function buildShell(){
   const current = location.pathname.split("/").pop() || "index.html";
 
   shell.innerHTML = `
-    <header id="topnav">
+    <aside id="topnav" aria-label="القائمة الرئيسية">
       <a href="index.html" class="brand">
-        <div class="brand-icon">🕌</div>
-        <div>
-          <h1>زاد الآخرة</h1>
-          <span>طريقك إلى الخير والسكينة</span>
-        </div>
+        <div class="brand-icon">۞</div>
+        <div><h1>زاد الآخرة</h1><span>خير الزاد ليوم المعاد</span></div>
       </a>
       <nav class="nav-links">
         ${NAV_ITEMS.map(it=>`
           <a href="${it.href}" class="${current===it.href.split('#')[0] ? 'active':''}">
-            <span>${it.label}</span>
+            <span class="nav-ico">${it.icon}</span><span>${it.label}</span>
           </a>`).join("")}
       </nav>
       <div class="topnav-actions">
-        <div class="search-box">
-          <span>🔍</span>
-          <input id="global-search" placeholder="ابحث هنا...">
-          <button class="top-icon-btn" id="settings-btn" style="width:24px;height:24px;border:none;background:none;">⚙️</button>
-        </div>
-        <button class="top-icon-btn" id="theme-toggle">🌙</button>
-        <button class="login-btn" id="login-btn">تسجيل الدخول</button>
+        <div class="search-box"><span>🔍</span><input id="global-search" placeholder="ابحث في زاد الآخرة..."></div>
+        <button class="top-icon-btn" id="theme-toggle" aria-label="تغيير المظهر">☾</button>
+        <button class="top-icon-btn" id="settings-btn" aria-label="الإعدادات" onclick="location.href='settings.html'">⚙</button>
       </div>
-    </header>
+    </aside>
 
     <main id="main-col">
       <div id="page-content"></div>
