@@ -368,10 +368,8 @@ function loadPrayerTimes(lat, lng, cityLabel){
   });
 }
 
-function surahAudioUrl(reciterId, surahNum){
-  const n = String(surahNum).padStart(3,"0");
-  return `https://server8.mp3quran.net/${reciterId}/${n}.mp3`;
-}
+/* تستخدم جميع الصفحات surahAudioUrl المعرفة في js/quran-data.js
+   حتى تحترم خادم كل قارئ وامتداد ملفاته الصوتية. */
 
 /* ---------- المفضلة (localStorage) ---------- */
 function getFavorites(){
