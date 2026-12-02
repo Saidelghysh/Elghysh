@@ -85,9 +85,10 @@ function renderPage(){
           </div>
         </div>
         <div class="hero-text">
-          <div class="crescent">🌙</div>
-          <h2>السلام عليكم</h2>
-          <p>نسأل الله أن يتقبل منا ومنكم صالح الأعمال</p>
+          <div class="memorial-kicker">صدقة جارية</div>
+          <h2>عبد الحميد إبراهيم الغايش</h2>
+          <p>اللهم اجعل هذا العمل نورًا له في قبره ورفعةً في درجاته<br>واجعلنا وإياه من أهل الفردوس الأعلى</p>
+          <a class="memorial-dua" href="sadaqa.html">الدعاء للوالد ♡</a>
         </div>
       </div>
     </section>
@@ -105,6 +106,11 @@ function renderPage(){
 
     <div class="dashboard-grid">
       <aside class="dash-col">
+        <div class="panel home-radio-panel">
+          <div class="radio-panel-head"><span class="live-dot"></span><h3>إذاعة القرآن الكريم - القاهرة</h3><span class="live-label">مباشر</span></div>
+          <p class="radio-panel-sub">استمع إلى البث الإذاعي للقرآن الكريم</p>
+          <div class="radio-panel-controls"><button id="radio-play" aria-label="تشغيل الإذاعة">▶</button><span class="radio-wave">▂▃▅▃▆▂▅▃▂▆</span><span>♫</span></div>
+        </div>
         <div class="panel">
           <h3>أذكار اليوم</h3>
           <div class="azkar-mini" style="margin-top:12px">
@@ -185,27 +191,18 @@ function renderPage(){
 
   document.getElementById("dua-btn").onclick = ()=>showToast("اللهم اغفر له وارحمه واجعل هذا العمل نورًا له في قبره 🤍");
 
-  // التلاوات النادرة (قراء مختارون) - بصورهم الحقيقية من ويكيميديا كومنز
-  const rareReciters = [
-    {name:"عبد الباسط عبد الصمد", reciterId:"jhn", num:18, img:"https://commons.wikimedia.org/wiki/Special:FilePath/عبدالباسط عبد الصمد رحمه الله.jpg"},
-    {name:"محمد صديق المنشاوي", reciterId:"minsh", num:36, img:"https://commons.wikimedia.org/wiki/Special:FilePath/الشيخ محمد صديق المنشاوي.jpg"},
-    {name:"محمود خليل الحصري", reciterId:"husr", num:67, img:"https://commons.wikimedia.org/wiki/Special:FilePath/Hussary.jpg"},
-    {name:"مصطفى إسماعيل", reciterId:"ajm", num:55, img:"https://commons.wikimedia.org/wiki/Special:FilePath/الشيخ مصطفى إسماعيل (02) (cropped).jpg"},
-    {name:"محمد رفعت", reciterId:"sds", num:2, img:"https://commons.wikimedia.org/wiki/Special:FilePath/Rifaat quran.jpg"},
-  ];
+  // تسجيلات نادرة محددة من أرشيف الشيخ محمد الليثي؛ لا نسمّي التلاوات العامة نادرة.
   const rareWrap = document.getElementById("rare-recitations");
-  rareReciters.forEach(r=>{
-    const url = surahAudioUrl(r.reciterId, r.num);
-    const el = document.createElement("div");
-    el.className = "reciter-card";
-    el.innerHTML = `
-      <div class="reciter-avatar">
-        <img src="${r.img}" alt="${r.name}" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-        <span class="avatar-fallback" style="display:none">🎙️</span>
-        <span class="play-dot">▶</span>
-      </div>
-      <div class="r-name">${r.name}</div>`;
-    el.onclick = ()=>playSingle(r.name, "تلاوة نادرة", url);
+  const rareQueue = LAITHI_TRACKS.map(t=>({
+    title:t.title, subtitle:"الشيخ محمد الليثي — أرشيف Internet Archive",
+    url:LAITHI_BASE + t.file
+  }));
+  rareQueue.slice(0,5).forEach((track,idx)=>{
+    const el=document.createElement("div");
+    el.className="reciter-card rare-track-card";
+    el.innerHTML=`<div class="reciter-avatar"><span class="rare-track-icon">🎙</span><span class="play-dot">▶</span></div>
+      <div class="r-name">${track.title}</div><div class="rare-source">محمد الليثي</div>`;
+    el.onclick=()=>playQueue(rareQueue,idx);
     rareWrap.appendChild(el);
   });
 
