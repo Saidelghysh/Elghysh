@@ -62,34 +62,27 @@ const IBTIHALAT_LIBRARY = [
 function renderPage(){
   const c = document.getElementById("page-content");
   c.innerHTML = `
-    <section class="hero">
+    <section class="hero memorial-hero">
       <div class="hero-inner">
-        <div class="hero-radio">
-          <span class="live-badge"><span class="dot"></span> بث مباشر</span>
-          <div class="radio-title">إذاعة القرآن الكريم - مصر</div>
-          <div class="radio-now">
-            <div class="lbl">استمع الآن</div>
-            <h3>إذاعة القرآن الكريم</h3>
-            <p>من القاهرة - جمهورية مصر العربية</p>
-          </div>
-          <audio controls preload="none" style="width:100%; height:36px; margin-top:8px; border-radius:20px;">
-            <source src="https://stream.radiojar.com/8s5u5tpdtwzuv" type="audio/mpeg">
-            <source src="https://backup.qurango.net/radio/mix" type="audio/mpeg">
-            <source src="https://backup.qurango.net/radio/tarateel" type="audio/mpeg">
-            متصفحك لا يدعم تشغيل الصوت مباشرة.
-          </audio>
-          <div style="display:flex; gap:10px; justify-content:center; margin-top:8px; font-size:.68rem;">
-            <a href="https://stream.radiojar.com/8s5u5tpdtwzuv" target="_blank" rel="noopener" style="color:var(--text-muted);">إذاعة القاهرة ↗</a>
-            <a href="https://backup.qurango.net/radio/mix" target="_blank" rel="noopener" style="color:var(--text-muted);">بث قرآني عام 1 ↗</a>
-            <a href="https://backup.qurango.net/radio/tarateel" target="_blank" rel="noopener" style="color:var(--text-muted);">بث قرآني عام 2 ↗</a>
-          </div>
-        </div>
         <div class="hero-text">
-          <div class="memorial-kicker">صدقة جارية</div>
-          <h2>عبد الحميد إبراهيم الغايش</h2>
-          <p>اللهم اجعل هذا العمل نورًا له في قبره ورفعةً في درجاته<br>واجعلنا وإياه من أهل الفردوس الأعلى</p>
-          <a class="memorial-dua" href="sadaqa.html">الدعاء للوالد ♡</a>
+          <div class="memorial-kicker">صدقة جارية ودعاء لا ينقطع</div>
+          <h2>عن روح الحاج عبدالحميد إبراهيم الغايش</h2>
+          <p>اللهم اغفر له وارحمه، واجعل هذا العمل نورًا ورفعةً له.</p>
+          <a class="memorial-dua" href="sadaqa.html">ادعُ له الآن <span aria-hidden="true">♡</span></a>
         </div>
+      </div>
+    </section>
+
+    <section class="daily-wird panel" aria-labelledby="daily-wird-title">
+      <div class="daily-wird-copy">
+        <span class="daily-eyebrow">زادك اليومي</span>
+        <h2 id="daily-wird-title">آية تضيء يومك</h2>
+        <p id="daily-verse" class="daily-verse">ألا بذكر الله تطمئن القلوب</p>
+        <span id="daily-verse-ref" class="daily-verse-ref">سورة الرعد – ٢٨</span>
+      </div>
+      <div class="daily-wird-action">
+        <button id="daily-audio-btn" class="daily-audio-btn" type="button">▶ استمع للآية</button>
+        <small id="daily-audio-note">اضغط للاستماع، ويمكن تفعيل التذكّر للزيارة القادمة</small>
       </div>
     </section>
 
@@ -190,6 +183,22 @@ function renderPage(){
   `;
 
   document.getElementById("dua-btn").onclick = ()=>showToast("اللهم اغفر له وارحمه واجعل هذا العمل نورًا له في قبره 🤍");
+  // آية يومية تتغير تلقائيًا بحسب تاريخ اليوم.
+  const dailyVerses = [
+    {text:"ألا بذكر الله تطمئن القلوب",ref:"سورة الرعد – ٢٨"},
+    {text:"فإن مع العسر يسرا، إن مع العسر يسرا",ref:"سورة الشرح – ٥-٦"},
+    {text:"وهو معكم أينما كنتم والله بما تعملون بصير",ref:"سورة الحديد – ٤"},
+    {text:"ومن يتوكل على الله فهو حسبه",ref:"سورة الطلاق – ٣"},
+    {text:"وقل رب زدني علما",ref:"سورة طه – ١١٤"},
+    {text:"إن الله مع الصابرين",ref:"سورة البقرة – ١٥٣"},
+    {text:"وما توفيقي إلا بالله عليه توكلت وإليه أنيب",ref:"سورة هود – ٨٨"}
+  ];
+  const todayVerse=dailyVerses[Math.floor(Date.now()/86400000)%dailyVerses.length];
+  const verseNode=document.getElementById("daily-verse");
+  const verseRef=document.getElementById("daily-verse-ref");
+  if(verseNode) verseNode.textContent=todayVerse.text;
+  if(verseRef) verseRef.textContent=todayVerse.ref;
+
 
   // تسجيلات نادرة محددة من أرشيف الشيخ محمد الليثي؛ لا نسمّي التلاوات العامة نادرة.
   const rareWrap = document.getElementById("rare-recitations");

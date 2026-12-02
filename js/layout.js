@@ -140,10 +140,11 @@ function playQueue(queue, index){
       if(el("p-play")) el("p-play").textContent = "▶";
     }
   }, 25000);
+  return playPromise;
 }
 
 function playSingle(title, subtitle, url){
-  playQueue([{title, subtitle, url}], 0);
+  return playQueue([{title, subtitle, url}], 0);
 }
 
 function playNext(){
@@ -184,6 +185,33 @@ function wirePlayer(){
   const vol = el("p-volume");
   if(vol) vol.oninput = (e)=>{ audioEl.volume = e.target.value/100; };
   audioEl.volume = 0.8;
+
+  // تشغيل تلاوة اليوم بعد موافقة الزائر السابقة فقط؛ المتصفحات قد تمنع التشغيل التلقائي.
+  const dailyAudioUrl = "https://server8.mp3quran.net/afs/013.mp3";
+  const dailyAudioBtn = el("daily-audio-btn");
+  const dailyAudioNote = el("daily-audio-note");
+  if(dailyAudioBtn){
+    dailyAudioBtn.onclick = ()=>{
+      localStorage.setItem("zad_audio_autoplay","yes");
+      dailyAudioBtn.textContent = "⏳ جارٍ التشغيل...";
+      const p = playSingle("تلاوة اليوم","سورة الرعد — مشاري العفاسي",dailyAudioUrl);
+      if(p && p.then) p.then(()=>{
+        dailyAudioBtn.textContent="⏸ التلاوة تعمل";
+        if(dailyAudioNote) dailyAudioNote.textContent="سيتم تذكّر اختيارك ومحاولة التشغيل في زيارتك القادمة.";
+      }).catch(()=>{
+        dailyAudioBtn.textContent="▶ استمع للتلاوة";
+        if(dailyAudioNote) dailyAudioNote.textContent="اضغط مرة أخرى للتشغيل؛ المتصفح منع التشغيل التلقائي.";
+      });
+    };
+  }
+  if(dailyAudioBtn && localStorage.getItem("zad_audio_autoplay")==="yes"){
+    if(dailyAudioNote) dailyAudioNote.textContent="نحاول تشغيل التلاوة تلقائيًا حسب اختيارك السابق.";
+    const p=playSingle("تلاوة اليوم","سورة الرعد — مشاري العفاسي",dailyAudioUrl);
+    if(p && p.catch) p.catch(()=>{
+      if(dailyAudioNote) dailyAudioNote.textContent="المتصفح منع التشغيل التلقائي. اضغط «استمع للتلاوة» للبدء.";
+      if(dailyAudioBtn) dailyAudioBtn.textContent="▶ استمع للتلاوة";
+    });
+  }
 
   audioEl.addEventListener("timeupdate", ()=>{
     if(el("p-cur")) el("p-cur").textContent = fmtTime(audioEl.currentTime);
@@ -391,7 +419,7 @@ function toggleFavorite(item){
 
 document.addEventListener("DOMContentLoaded", ()=>{
   buildShell();
+  if(typeof renderPage === "function") renderPage();
   wirePlayer();
   initPrayerTimes();
-  if(typeof renderPage === "function") renderPage();
 });
