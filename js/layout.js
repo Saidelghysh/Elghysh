@@ -5,7 +5,7 @@
 const NAV_ITEMS = [
   {href:"index.html", label:"الرئيسية", icon:"🏠"},
   {href:"quran.html", label:"القرآن الكريم", icon:"📖"},
-  {href:"tilawat.html", label:"التلاوات النادرة", icon:"🎙️"},
+  {href:"tilawat.html", label:"المكتبة الصوتية", icon:"🎧"},
   {href:"external.html", label:"الحفلات الخارجية", icon:"🕌"},
   {href:"ibtihalat.html", label:"الابتهالات", icon:"🎵"},
   {href:"khawatir.html", label:"خواطر الشعراوي", icon:"✍️"},
