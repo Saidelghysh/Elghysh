@@ -295,7 +295,7 @@ function wirePlayer(){
     if(radioPlaying) tryRadioSource(radioSourceIndex+1);
   });
 
-  on("listen-adhan-btn","onclick", ()=>{ location.href = "adhan.html"; });
+  on("listen-adhan-btn","onclick", ()=>{ location.href = "adhan.html#muezzins"; });
 
   on("theme-toggle","onclick", ()=>{ document.body.classList.toggle("light-mode"); });
   on("login-btn","onclick", ()=>{ showToast("تسجيل الدخول قريبًا بإذن الله"); });
