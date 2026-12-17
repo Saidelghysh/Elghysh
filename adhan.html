@@ -10,46 +10,26 @@
 <body>
 <script>
 function renderPage(){
-  const c = document.getElementById("page-content");
-  c.innerHTML = `
-    <div class="page-heading">
-      <h1>مواقيت الصلاة</h1>
-      <p>مواقيت اليوم حسب موقعك، مع الوقت المتبقي للصلاة القادمة</p>
-    </div>
+  const c=document.getElementById("page-content");
+  c.innerHTML=`
+    <div class="page-heading"><h1>مواقيت الصلاة</h1><p>مواقيت اليوم حسب موقعك، مع الوقت المتبقي للصلاة القادمة</p></div>
     <div class="panel" id="prayer-panel" style="max-width:760px;margin:0 auto 28px;">
-      <h3>مواقيت اليوم</h3>
-      <div class="sub" id="prayer-location">جارٍ تحديد الموقع...</div>
-      <div style="text-align:center;margin:14px 0;">
-        <div id="countdown-label" style="font-weight:700;">الصلاة القادمة</div>
-        <div id="next-prayer-name" style="font-size:1.5rem;font-weight:900;"></div>
-        <div id="countdown-val" dir="ltr" style="font-size:1.25rem;font-weight:800;">--:--:--</div>
-      </div>
+      <h3>مواقيت اليوم</h3><div class="sub" id="prayer-location">جارٍ تحديد الموقع...</div>
+      <div style="text-align:center;margin:14px 0;"><div id="countdown-label" style="font-weight:700;">الصلاة القادمة</div><div id="next-prayer-name" style="font-size:1.5rem;font-weight:900;"></div><div id="countdown-val" dir="ltr" style="font-size:1.25rem;font-weight:800;">--:--:--</div></div>
       <div class="prayer-list" id="prayer-list"><div class="empty-msg">جارٍ تحميل المواقيت...</div></div>
-      <p style="text-align:center;margin-top:14px;">لاختيار مدينة أو طريقة حساب مختلفة، افتح <a href="settings.html">الإعدادات</a>.</p>
+      <p style="text-align:center;margin-top:14px;">لاختيار مدينة أو طريقة حساب مختلفة، افتح <a href="settings.html" style="color:#f3d98b;font-weight:800">الإعدادات</a>.</p>
     </div>
-    <div class="page-heading" id="muezzins">
-      <h2>أصوات المؤذنين</h2>
-      <p>اختياري: استمع لصوت الأذان بأصوات مختلفة من المؤذنين</p>
-    </div>
-    <div class="card-grid" id="adhan-grid"></div>
-  `;
-  const items = [
-    {title:"أذان 1", url:"https://www.islamcan.com/audio/adhan/azan1.mp3"},
-    {title:"أذان 2", url:"https://www.islamcan.com/audio/adhan/azan2.mp3"},
-    {title:"أذان 3", url:"https://www.islamcan.com/audio/adhan/azan3.mp3"},
-    {title:"أذان 4", url:"https://www.islamcan.com/audio/adhan/azan4.mp3"},
-  ];
-  const grid = document.getElementById("adhan-grid");
-  const queue = items.map(e=>({title:e.title, subtitle:"الأذان", url:e.url}));
+    <div class="page-heading" id="muezzins"><h2>أصوات المؤذنين</h2><p>اختياري: استمع لصوت الأذان داخل الموقع</p></div>
+    <div class="card-grid" id="adhan-grid"></div>`;
+  const items=[1,2,3,4].map(n=>({title:"صوت أذان "+n,url:"https://www.islamcan.com/audio/adhan/azan"+n+".mp3"}));
+  const grid=document.getElementById("adhan-grid");
+  const queue=items.map(e=>({title:e.title,subtitle:"الأذان",url:e.url}));
   items.forEach((e,idx)=>{
-    const card = document.createElement("div");
-    card.className = "lib-card";
-    card.style.cursor = "pointer";
-    card.innerHTML = `<div class="thumb" style="background-image:url('https://commons.wikimedia.org/wiki/Special:FilePath/Blue%20Mosque%20Minaret.jpg'); display:flex; align-items:center; justify-content:center; font-size:2.4rem;">🕌</div><div class="body"><h3>${e.title}</h3><p><span>صوت المؤذن</span><span>▶ استماع</span></p></div>`;
-    card.onclick = ()=>playQueue(queue, idx);
-    grid.appendChild(card);
+    const card=document.createElement("div");card.className="lib-card";card.style.cursor="pointer";card.title="تشغيل "+e.title;
+    card.innerHTML=`<div class="thumb" style="display:flex;align-items:center;justify-content:center;font-size:2.6rem;color:#e8c96a">☾</div><div class="body"><h3>${e.title}</h3><p><span>الأذان</span><span>▶ استماع</span></p></div>`;
+    card.onclick=()=>playQueue(queue,idx);grid.appendChild(card);
   });
-  if(location.hash === "#muezzins") document.getElementById("muezzins").scrollIntoView();
+  if(location.hash==="#muezzins")setTimeout(()=>document.getElementById("muezzins").scrollIntoView(),50);
 }
 </script>
 <script src="js/quran-data.js"></script>

@@ -10,67 +10,47 @@
 <body>
 <script>
 function renderPage(){
-  const c = document.getElementById("page-content");
-  c.innerHTML = `
+  const c=document.getElementById("page-content");
+  c.innerHTML=`
     <div class="page-heading">
       <h1>القرآن الكريم</h1>
       <p>استمع إلى القرآن الكريم كاملًا بأصوات نخبة من القراء - 114 سورة · <a href="mushaf.html" style="color:var(--gold-light);font-weight:800">افتح المصحف للقراءة</a></p>
     </div>
     <div class="filter-bar">
-      <select id="reciter-select"></select>
-      <input type="text" id="surah-search" placeholder="ابحث عن سورة...">
+      <select id="reciter-select" aria-label="اختر القارئ"></select>
+      <input type="text" id="surah-search" placeholder="ابحث عن سورة..." aria-label="ابحث عن سورة">
     </div>
-    <div class="list-rows" id="surah-list"></div>
-  `;
-
-  const sel = document.getElementById("reciter-select");
-  RECITERS.forEach(r=>{
-    const o = document.createElement("option");
-    o.value = r.id; o.textContent = r.name;
-    sel.appendChild(o);
-  });
-
+    <div class="list-rows" id="surah-list"></div>`;
+  const sel=document.getElementById("reciter-select");
+  RECITERS.forEach(r=>{const o=document.createElement("option");o.value=r.id;o.textContent=r.name;sel.appendChild(o)});
+  const saved=localStorage.getItem("zad_default_reciter");
+  if(saved&&RECITERS.some(r=>r.id===saved))sel.value=saved;
+  const initialQ=new URLSearchParams(location.search).get("q")||"";
+  document.getElementById("surah-search").value=initialQ;
   function renderList(filter=""){
-    const list = document.getElementById("surah-list");
-    list.innerHTML = "";
-    const reciterId = sel.value;
-    const queue = [];
+    const list=document.getElementById("surah-list");list.innerHTML="";
+    const reciterId=sel.value,reciterName=sel.options[sel.selectedIndex].textContent;
+    const queue=SURAHS.map((s,i)=>({title:`سورة ${s[0]}`,subtitle:reciterName,url:surahAudioUrl(reciterId,i+1)}));
+    let shown=0;
     SURAHS.forEach((s,i)=>{
-      const num = i+1;
-      queue.push({title:`سورة ${s[0]}`, subtitle: sel.options[sel.selectedIndex].textContent, url: surahAudioUrl(reciterId, num)});
-    });
-    SURAHS.forEach((s,i)=>{
-      const num = i+1;
-      if(filter && !s[0].includes(filter)) return;
-      const row = document.createElement("div");
-      row.className = "row-item";
-      row.innerHTML = `
-        <div class="row-left">
-          <div class="row-num">${num}</div>
-          <div>
-            <div class="row-title">سورة ${s[0]}</div>
-            <div class="row-sub">${s[1]} آية · ${s[2]}</div>
-          </div>
-        </div>
-        <button class="row-play" title="إضافة للمفضلة" style="background:${isFavorite(surahAudioUrl(reciterId,num))?'var(--gold)':'var(--gold-dim)'}">${isFavorite(surahAudioUrl(reciterId,num))?'💚':'🤍'}</button>
-        <div class="row-play">▶</div>
-      `;
-      row.querySelector("button").onclick = (ev)=>{
-        ev.stopPropagation();
-        toggleFavorite({title:`سورة ${s[0]}`, subtitle:sel.options[sel.selectedIndex].textContent, url:surahAudioUrl(reciterId,num)});
-        renderList(filter);
-      };
-      row.querySelector(".row-play:last-child").onclick = ()=>playQueue(queue, num-1);
+      const num=i+1;if(filter&&!s[0].includes(filter))return;shown++;
+      const url=surahAudioUrl(reciterId,num),fav=isFavorite(url);
+      const row=document.createElement("div");row.className="row-item";row.title="تشغيل سورة "+s[0];
+      row.innerHTML=`
+        <div class="row-left"><div class="row-num">${num}</div><div><div class="row-title">سورة ${s[0]}</div><div class="row-sub">${s[1]} آية · ${s[2]}</div></div></div>
+        <button class="row-play" title="${fav?"حذف من المفضلة":"إضافة للمفضلة"}" aria-label="${fav?"حذف من المفضلة":"إضافة للمفضلة"}" style="background:${fav?"var(--gold)":"var(--gold-dim)"}">${fav?"★":"☆"}</button>
+        <div class="row-play" aria-hidden="true">▶</div>`;
+      row.onclick=()=>playQueue(queue,num-1);
+      row.querySelector("button").onclick=ev=>{ev.stopPropagation();toggleFavorite({title:`سورة ${s[0]}`,subtitle:reciterName,url});renderList(filter)};
       list.appendChild(row);
     });
+    if(!shown)list.innerHTML=`<div class="empty-msg">لا توجد سورة مطابقة لبحثك</div>`;
   }
-
-  sel.onchange = ()=>renderList(document.getElementById("surah-search").value);
-  document.getElementById("surah-search").oninput = (e)=>renderList(e.target.value);
-  renderList();
+  sel.onchange=()=>renderList(document.getElementById("surah-search").value.trim());
+  document.getElementById("surah-search").oninput=e=>renderList(e.target.value.trim());
+  renderList(initialQ.trim());
 }
 </script>
-
 <script src="js/quran-data.js"></script>
 <script src="js/layout.js"></script>
 </body>
