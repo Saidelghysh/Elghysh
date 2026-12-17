@@ -241,10 +241,9 @@ function wirePlayer(){
     else if(el("p-play")) el("p-play").textContent="▶";
   });
 
-  // راديو القرآن الكريم المباشر - عدة روابط HTTPS يتم تجربتها تلقائيًا واحدًا وراء الآخر
+  // إذاعة القرآن الكريم من القاهرة فقط: مصدر أساسي واحتياطي، وكلاهما بث القاهرة
   const RADIO_SOURCES = [
-    "https://backup.qurango.net/radio/mix",
-    "https://backup.qurango.net/radio/tarateel",
+    "https://radio.xecod.com/station/quran-cairo",
     "https://stream.radiojar.com/8s5u5tpdtwzuv",
   ];
   let radioPlaying = false;
@@ -270,7 +269,7 @@ function wirePlayer(){
         tryRadioSource(i+1);
       });
     }
-    if(el("pt-title")) el("pt-title").textContent = "إذاعة القرآن الكريم";
+    if(el("pt-title")) el("pt-title").textContent = "إذاعة القرآن الكريم من القاهرة";
     if(el("pt-sub")) el("pt-sub").textContent = "بث مباشر";
   }
 
