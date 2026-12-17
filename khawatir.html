@@ -113,9 +113,10 @@ function renderPage(){
           <div class="row-title">🎙️ ${t.title}</div>
           <div class="row-sub">الشيخ محمد متولي الشعراوي — اضغط للاستماع</div>
         </div>
-        <a href="${t.url}" target="_blank" rel="noopener" style="flex-shrink:0; font-size:.7rem; color:var(--text-muted); padding:6px 10px; border:1px solid var(--border); border-radius:10px;">فتح مباشر ↗</a>
+        <button type="button" class="row-play-btn" style="flex-shrink:0; font-size:.75rem; color:var(--gold-light); padding:6px 12px; border:1px solid var(--border); border-radius:10px; background:transparent; cursor:pointer;">▶ تشغيل</button>
       `;
       row.querySelector(".row-click").onclick = ()=> playQueue(fullQueue, idx);
+      row.querySelector(".row-play-btn").onclick = (e)=>{e.stopPropagation(); playQueue(fullQueue, idx);};
       rowsWrap.appendChild(row);
     });
     wrap.appendChild(section);

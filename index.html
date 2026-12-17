@@ -62,7 +62,17 @@ const IBTIHALAT_LIBRARY = [
 function renderPage(){
   const c = document.getElementById("page-content");
   c.innerHTML = `
-    <section class="hero memorial-hero"><div class="hero-inner"><div class="hero-text"><div class="memorial-kicker">﴿إِنَّ هَٰذَا الْقُرْآنَ يَهْدِي لِلَّتِي هِيَ أَقْوَمُ﴾</div><h2>زادُك اليومي<br>من القرآن والسنة</h2><p>موقع إسلامي يجمع لك تلاوات خاشعة، أذكارًا حصينة، وابتهالات تلامس القلب.. لتكون قريبًا من الله في كل يوم.</p><div class="hero-actions"><a class="hero-btn primary" href="quran.html">ابدأ القراءة الآن</a><a class="hero-btn" href="tilawat.html">▶ استمع إلى تلاوة</a></div></div></div></section>
+    <section class="hero memorial-hero hero-arch">
+      <div class="hero-arch-text">
+        <div class="memorial-kicker">— موقع إسلامي —</div>
+        <h2>زادُك اليومي<br><span>من القرآن والسنة</span></h2>
+        <p class="hero-verse">﴿إِنَّ هَٰذَا الْقُرْآنَ يَهْدِي لِلَّتِي هِيَ أَقْوَمُ﴾</p>
+        <p class="hero-verse-ref">سورة الإسراء : 9</p>
+        <div class="hero-actions"><a class="hero-btn primary" href="mushaf.html">ابدأ القراءة الآن ←</a><a class="hero-btn" href="tilawat.html">▶ استمع إلى تلاوة</a></div>
+        <div class="hero-feats"><span>♡ نورٌ لقلبك في كل يوم</span><span>▦ ورد يومي بمتابعة سهلة</span><span>▤ محتوى موثوق من القرآن والسنة</span></div>
+      </div>
+      <div class="hero-arch-img" role="img" aria-label="مصحف مفتوح أمام مسجد"></div>
+    </section>
 
     <section class="daily-wird panel" aria-labelledby="daily-wird-title">
       <div class="daily-wird-copy">

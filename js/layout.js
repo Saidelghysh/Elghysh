@@ -29,6 +29,7 @@ function buildShell(){
   shell.id = "app-shell";
 
   const current = location.pathname.split("/").pop() || "index.html";
+  document.body.classList.add(current === "index.html" || current === "" ? "home-page" : "inner-page");
 
   shell.innerHTML = `
     <aside id="topnav" aria-label="القائمة الرئيسية">
@@ -49,7 +50,7 @@ function buildShell(){
       </div>
     </aside>
     <div class="app-strip"><div class="app-strip-in"><strong>حمّل التطبيق</strong><span>وخذ زادك معك أينما كنت</span><a class="app-download" href="https://github.com/Saidelghysh/Zad-Elakhera-Releases/releases/latest/download/app-release.apk">⬇ تحميل التطبيق</a></div></div>
-    <div class="sadaqa-strip"><span class="sadaqa-ico-sm">♡</span><strong>صدقة جارية</strong><span>ساهم في نشر العلم الشرعي ولك مثل أجر كل مستمع وقارئ — صدقة جارية على روح الحاج عبد الحميد إبراهيم الغايش، لكل من نشرها وانتفع بها</span><a href="sadaqa.html">ساهم الآن ←</a></div>
+    <div class="sadaqa-strip"><span class="sadaqa-ico-sm">♡</span><strong>صدقة جارية</strong><span>ساهم في نشر العلم الشرعي ولك مثل أجر كل مستمع وقارئ — صدقة جارية على روح الحاج عبد الحميد إبراهيم الغايش، لكل من نشرها وانتفع بها</span><a href="#" id="share-site">شارك</a></div>
 
     <main id="main-col">
       <div id="page-content"></div>
@@ -88,6 +89,22 @@ function buildShell(){
     </div>
   `;
   document.body.prepend(shell);
+  const shareBtn=document.getElementById("share-site");
+  if(shareBtn) shareBtn.onclick=async(e)=>{
+    e.preventDefault();
+    const url="https://saidelghysh.github.io/Elghysh/";
+    const text="زاد الآخرة — قرآن وتلاوات نادرة وابتهالات وأذكار، صدقة جارية لكل من نشرها وانتفع بها";
+    if(navigator.share){ try{ await navigator.share({title:"زاد الآخرة",text,url}); return; }catch(err){ if(err&&err.name==="AbortError") return; } }
+    let menu=document.getElementById("share-menu");
+    if(menu){ menu.remove(); return; }
+    menu=document.createElement("div"); menu.id="share-menu";
+    menu.style.cssText="position:fixed;top:120px;left:50%;transform:translateX(-50%);z-index:9999;background:#06382b;color:#f7f1df;border:1px solid #c9a961;border-radius:16px;padding:16px;display:flex;gap:10px;flex-wrap:wrap;justify-content:center;box-shadow:0 14px 36px rgba(0,0,0,.35)";
+    menu.innerHTML=`<a target="_blank" rel="noopener" style="background:#25d366;color:#fff;padding:9px 18px;border-radius:20px;font-weight:800" href="https://wa.me/?text=${encodeURIComponent(text+" "+url)}">واتساب</a>
+      <a target="_blank" rel="noopener" style="background:#1877f2;color:#fff;padding:9px 18px;border-radius:20px;font-weight:800" href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}">فيسبوك</a>
+      <button id="share-copy" style="background:#e8c96a;color:#17352b;padding:9px 18px;border-radius:20px;font-weight:800">نسخ الرابط</button>`;
+    document.body.appendChild(menu);
+    document.getElementById("share-copy").onclick=async()=>{ try{ await navigator.clipboard.writeText(url); showToast("تم نسخ رابط الموقع"); }catch(err){ showToast(url); } menu.remove(); };
+  };
 }
 
 function el(id){ return document.getElementById(id); }
@@ -129,7 +146,7 @@ function playQueue(queue, index){
 
   setTimeout(()=>{
     if(!settled && audioEl.src === item.url && audioEl.paused){
-      showToast("الملف بياخد وقت أطول من المتوقع... تقدر تفتحه مباشرة من زر ↗ بجانبه");
+      showToast("الملف بياخد وقت أطول من المتوقع... انتظر قليلًا أو جرّب مقطعًا آخر");
       if(el("pt-sub")) el("pt-sub").textContent = item.subtitle || "زاد الآخرة";
       if(el("p-play")) el("p-play").textContent = "▶";
     }
