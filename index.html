@@ -62,15 +62,16 @@ const IBTIHALAT_LIBRARY = [
 function renderPage(){
   const c = document.getElementById("page-content");
   c.innerHTML = `
-    <section class="hero memorial-hero">
-      <div class="hero-inner">
-        <div class="hero-text">
-          <div class="memorial-kicker">صدقة جارية ودعاء لا ينقطع</div>
-          <h2>عن روح الحاج عبدالحميد إبراهيم الغايش</h2>
-          <p>اللهم اغفر له وارحمه، واجعل هذا العمل نورًا ورفعةً له.</p>
-          <a class="memorial-dua" href="sadaqa.html">ادعُ له الآن <span aria-hidden="true">♡</span></a>
-        </div>
+    <section class="hero memorial-hero hero-arch">
+      <div class="hero-arch-text">
+        <div class="memorial-kicker">— موقع إسلامي —</div>
+        <h2>زادُك اليومي<br><span>من القرآن والسنة</span></h2>
+        <p class="hero-verse">﴿إِنَّ هَٰذَا الْقُرْآنَ يَهْدِي لِلَّتِي هِيَ أَقْوَمُ﴾</p>
+        <p class="hero-verse-ref">سورة الإسراء : 9</p>
+        <div class="hero-actions"><a class="hero-btn primary" href="mushaf.html">ابدأ القراءة الآن ←</a><a class="hero-btn" href="tilawat.html">▶ استمع إلى تلاوة</a></div>
+        <div class="hero-feats"><span>♡ نورٌ لقلبك في كل يوم</span><span>▦ ورد يومي بمتابعة سهلة</span><span>▤ محتوى موثوق من القرآن والسنة</span></div>
       </div>
+      <div class="hero-arch-img" role="img" aria-label="مصحف مفتوح أمام مسجد"></div>
     </section>
 
     <section class="daily-wird panel" aria-labelledby="daily-wird-title">
@@ -86,21 +87,12 @@ function renderPage(){
       </div>
     </section>
 
-    <nav class="quick-access">
-      <a href="quran.html"><span class="qa-ico">📖</span><span>القرآن الكريم</span></a>
-      <a href="tilawat.html"><span class="qa-ico">🎙️</span><span>التلاوات النادرة</span></a>
-      <a href="ibtihalat.html"><span class="qa-ico">🎵</span><span>الابتهالات</span></a>
-      <a href="external.html"><span class="qa-ico">🕌</span><span>حفلات خارجية</span></a>
-      <a href="#prayer-panel"><span class="qa-ico">🕋</span><span>مواقيت الصلاة</span></a>
-      <a href="azkar.html"><span class="qa-ico">📿</span><span>الأذكار</span></a>
-      <a href="sadaqa.html"><span class="qa-ico">💚</span><span>الصدقة الجارية</span></a>
-      <a href="settings.html"><span class="qa-ico">⋯</span><span>المزيد</span></a>
-    </nav>
+    <section class="sections-head"><h2>أقسام الموقع</h2><p>تصفح أقسامنا واختر ما ينفع قلبك</p></section><nav class="quick-access sections-grid"><a href="quran.html"><span class="qa-ico">☾</span><span>القرآن الكريم</span><small>مصحف كامل — 114 سورة</small></a><a href="tilawat.html"><span class="qa-ico">◉</span><span>التلاوات النادرة</span><small>استمع لأعذب التلاوات الخاشعة</small></a><a href="ibtihalat.html"><span class="qa-ico">♫</span><span>الابتهالات</span><small>ابتهالات وأدعية تلامس الروح</small></a><a href="azkar.html"><span class="qa-ico">◎</span><span>الأذكار</span><small>أذكار الصباح والمساء</small></a><a href="khawatir.html"><span class="qa-ico">✎</span><span>خواطر الشعراوي</span><small>دروس وتفسيرات ميسرة</small></a><a href="external.html"><span class="qa-ico">۞</span><span>الحفلات الخارجية</span><small>تلاوات من كبرى الحفلات</small></a></nav>
 
     <div class="dashboard-grid">
       <aside class="dash-col">
         <div class="panel home-radio-panel">
-          <div class="radio-panel-head"><span class="live-dot"></span><h3>إذاعة القرآن الكريم - القاهرة</h3><span class="live-label">مباشر</span></div>
+          <div class="radio-panel-head"><span class="live-dot"></span><h3>إذاعة القرآن الكريم من القاهرة</h3><span class="live-label">مباشر</span></div>
           <p class="radio-panel-sub">استمع إلى البث الإذاعي للقرآن الكريم</p>
           <div class="radio-panel-controls"><button id="radio-play" aria-label="تشغيل الإذاعة">▶</button><span class="radio-wave">▂▃▅▃▆▂▅▃▂▆</span><span>♫</span></div>
         </div>
@@ -120,7 +112,7 @@ function renderPage(){
         </div>
 
         <div class="sadaqa-panel">
-          <div class="sadaqa-ico">💚</div>
+          <div class="sadaqa-ico">♡</div>
           <div>
             <h3>صدقة جارية</h3>
             <p class="sadaqa-dedication" id="sadaqa-name">هذا العمل صدقة جارية على روح الحاج عبد الحميد إبراهيم الغايش</p>
@@ -141,14 +133,10 @@ function renderPage(){
         </div>
         <div class="panel-block">
           <div class="panel-block-head">
-            <a href="tilawat.html" class="see-all">عرض الكل</a>
-            <h3>ليالي رمضان</h3>
+            <a href="khawatir.html" class="see-all">عرض الكل</a>
+            <h3>خواطر الشعراوي</h3>
           </div>
-          <a class="media-card ramadan" href="tilawat.html" style="background-image:url('https://commons.wikimedia.org/wiki/Special:FilePath/Ramadan%20Lantern.jpg')">
-            <div class="mc-eyebrow">تلاوات وقيام الليل</div>
-            <div class="mc-title">ليالي رمضان</div>
-            <div class="mc-sub">أجمل التلاوات في ليالي رمضان المباركة</div>
-          </a>
+          <a class="media-card" href="khawatir.html"><div class="mc-eyebrow">تفسير القرآن الكريم</div><div class="mc-title">خواطر الشعراوي</div><div class="mc-sub">استمع لخواطر الشيخ محمد متولي الشعراوي سورة سورة</div></a>
         </div>
       </section>
 
@@ -182,7 +170,7 @@ function renderPage(){
     </div>
   `;
 
-  document.getElementById("dua-btn").onclick = ()=>showToast("اللهم اغفر له وارحمه واجعل هذا العمل نورًا له في قبره 🤍");
+  document.getElementById("dua-btn").onclick = ()=>showToast("اللهم اغفر له وارحمه واجعل هذا العمل نورًا له في قبره ");
   // آية يومية تتغير تلقائيًا بحسب تاريخ اليوم.
   const dailyVerses = [
     {text:"ألا بذكر الله تطمئن القلوب",ref:"سورة الرعد – ٢٨"},
@@ -209,7 +197,7 @@ function renderPage(){
   rareQueue.slice(0,5).forEach((track,idx)=>{
     const el=document.createElement("div");
     el.className="reciter-card rare-track-card";
-    el.innerHTML=`<div class="reciter-avatar"><span class="rare-track-icon">🎙</span><span class="play-dot">▶</span></div>
+    el.innerHTML=`<div class="reciter-avatar"><span class="rare-track-icon">◉</span><span class="play-dot">▶</span></div>
       <div class="r-name">${track.title}</div><div class="rare-source">محمد الليثي</div>`;
     el.onclick=()=>playQueue(rareQueue,idx);
     rareWrap.appendChild(el);
@@ -222,8 +210,8 @@ function renderPage(){
     const el = document.createElement("div");
     el.className = "reciter-card";
     const avatarInner = group.img
-      ? `<img src="${group.img}" alt="${group.munshid}" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"><span class="avatar-fallback" style="display:none">🎵</span>`
-      : `<span class="avatar-fallback">🎵</span>`;
+      ? `<img src="${group.img}" alt="${group.munshid}" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"><span class="avatar-fallback" style="display:none">♫</span>`
+      : `<span class="avatar-fallback">♫</span>`;
     el.innerHTML = `
       <div class="reciter-avatar">${avatarInner}<span class="play-dot">▶</span></div>
       <div class="r-name">${group.munshid}</div>`;

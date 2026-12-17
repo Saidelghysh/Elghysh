@@ -10,32 +10,22 @@
 <body>
 <script>
 function renderPage(){
-  const c = document.getElementById("page-content");
-  c.innerHTML = `
-    <div class="page-heading">
-      <h1>المفضلة</h1>
-      <p>كل ما أضفته إلى المفضلة من تلاوات وسور قرآنية</p>
-    </div>
-    <div class="list-rows" id="fav-list"></div>
-  `;
-  const favs = getFavorites();
-  const list = document.getElementById("fav-list");
-  if(!favs.length){ list.innerHTML = `<div class="empty-msg">لا توجد عناصر في المفضلة بعد. أضف تلاواتك المفضلة من صفحة القرآن الكريم 🤍</div>`; return; }
-  favs.forEach((f,idx)=>{
-    const row = document.createElement("div");
-    row.className = "row-item";
-    row.innerHTML = `
-      <div class="row-left">
-        <div class="row-num">${idx+1}</div>
-        <div><div class="row-title">${f.title}</div><div class="row-sub">${f.subtitle||""}</div></div>
-      </div>
-      <div class="row-play">▶</div>`;
-    row.onclick = ()=>playQueue(favs, idx);
-    list.appendChild(row);
-  });
+  const c=document.getElementById("page-content");
+  c.innerHTML=`<div class="page-heading"><h1>المفضلة</h1><p>كل ما أضفته إلى المفضلة من تلاوات وسور قرآنية</p></div><div class="list-rows" id="fav-list"></div>`;
+  function load(){
+    const favs=getFavorites(),list=document.getElementById("fav-list");list.innerHTML="";
+    if(!favs.length){list.innerHTML=`<div class="empty-msg">لا توجد عناصر في المفضلة بعد. <a href="quran.html" style="color:var(--gold-light);font-weight:800">تصفح القرآن الكريم وأضف ما تحب ★</a></div>`;return}
+    favs.forEach((f,idx)=>{
+      const row=document.createElement("div");row.className="row-item";row.title="تشغيل "+f.title;
+      row.innerHTML=`<div class="row-left"><div class="row-num">${idx+1}</div><div><div class="row-title">${f.title}</div><div class="row-sub">${f.subtitle||""}</div></div></div><button type="button" class="row-play" title="حذف من المفضلة" aria-label="حذف من المفضلة">✕</button><div class="row-play" aria-hidden="true">▶</div>`;
+      row.onclick=()=>playQueue(favs,idx);
+      row.querySelector("button").onclick=ev=>{ev.stopPropagation();toggleFavorite(f);load()};
+      list.appendChild(row);
+    });
+  }
+  load();
 }
 </script>
-
 <script src="js/quran-data.js"></script>
 <script src="js/layout.js"></script>
 </body>

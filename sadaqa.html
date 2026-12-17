@@ -10,49 +10,48 @@
 <body>
 <script>
 function renderPage(){
-  const c = document.getElementById("page-content");
-  c.innerHTML = `
+  const c=document.getElementById("page-content");
+  c.innerHTML=`
     <section class="hero-banner" style="min-height:220px;">
       <div class="tag">صدقة جارية</div>
       <h2>اجعل ختمة أو دعاءً هدية لمن تحب</h2>
-      <p>يمكنك إضافة اسم من ترغب في الدعاء له، ليظهر ضمن قائمة الصدقات الجارية على الصفحة الرئيسية للموقع (خانة إدخال تجريبية - تحتاج ربطها بقاعدة بيانات فعلية).</p>
+      <p>شارك رابط الموقع ليصل نفعه إلى غيرك، وأضف اسم من تدعو له في قائمتك المحفوظة على متصفحك.</p>
+      <button class="hero-btn" id="sadaqa-share" type="button">شارك الموقع</button>
     </section>
     <div class="text-card">
-      <div style="display:flex; gap:10px; flex-wrap:wrap;">
-        <input type="text" id="sadaqa-input" placeholder="اسم المتوفى..." style="flex:1; min-width:220px; background:var(--bg-elevated); border:1px solid var(--border); color:var(--text-main); padding:12px 16px; border-radius:10px;">
-        <button class="hero-btn" id="sadaqa-add">إضافة دعاء</button>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <input type="text" id="sadaqa-input" placeholder="اسم من تدعو له..." aria-label="اسم من تدعو له" style="flex:1;min-width:220px;background:var(--bg-elevated);border:1px solid var(--border);color:var(--text-main);padding:12px 16px;border-radius:10px;">
+        <button class="hero-btn" id="sadaqa-add" type="button">إضافة دعاء</button>
       </div>
+      <p style="margin-top:10px;font-size:.85rem;color:var(--text-muted)">الأسماء التي تضيفها تُحفظ في متصفحك فقط ولا تُنشر على الموقع.</p>
     </div>
-    <div class="list-rows" id="sadaqa-list"></div>
-  `;
-  const PINNED_NAME = "الحاج عبدالحميد إبراهيم الغايش";
+    <div class="list-rows" id="sadaqa-list"></div>`;
+  const PINNED_NAME="الحاج عبد الحميد إبراهيم الغايش";
+  const esc=s=>s.replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
   function load(){
-    let names = JSON.parse(localStorage.getItem("zad_sadaqa")||"[]");
-    names = names.filter(n=>n!==PINNED_NAME);
-    names.unshift(PINNED_NAME);
-    const list = document.getElementById("sadaqa-list");
-    list.innerHTML = "";
-    names.forEach(n=>{
-      const row = document.createElement("div");
-      row.className = "row-item";
-      row.innerHTML = `<div class="row-title">🤍 ${n}</div><div class="row-sub">اللهم اجعل هذا العمل نورًا له في قبره</div>`;
+    let names=[];try{names=JSON.parse(localStorage.getItem("zad_sadaqa")||"[]")}catch(e){}
+    names=names.filter(n=>n!==PINNED_NAME);
+    const list=document.getElementById("sadaqa-list");list.innerHTML="";
+    [PINNED_NAME,...names].forEach((n,i)=>{
+      const row=document.createElement("div");row.className="row-item";row.style.cursor="default";
+      row.innerHTML=`<div><div class="row-title">♡ ${esc(n)}</div><div class="row-sub">اللهم اجعل هذا العمل نورًا له في قبره</div></div>${i?'<button type="button" class="row-play" title="حذف من قائمتك" aria-label="حذف من قائمتك">✕</button>':""}`;
+      const del=row.querySelector("button");
+      if(del)del.onclick=()=>{let arr=[];try{arr=JSON.parse(localStorage.getItem("zad_sadaqa")||"[]")}catch(e){}arr=arr.filter(x=>x!==n);localStorage.setItem("zad_sadaqa",JSON.stringify(arr));load();showToast("تم الحذف من قائمتك")};
       list.appendChild(row);
     });
   }
-  document.getElementById("sadaqa-add").onclick = ()=>{
-    const v = document.getElementById("sadaqa-input").value.trim();
-    if(!v) return;
-    let names = JSON.parse(localStorage.getItem("zad_sadaqa")||"[]");
-    names.unshift(v);
-    localStorage.setItem("zad_sadaqa", JSON.stringify(names));
-    document.getElementById("sadaqa-input").value = "";
-    load();
-    showToast("تقبل الله دعاءك 🤍");
+  document.getElementById("sadaqa-share").onclick=()=>{const b=document.getElementById("share-site");if(b)b.click()};
+  document.getElementById("sadaqa-add").onclick=()=>{
+    const v=document.getElementById("sadaqa-input").value.trim();if(!v)return;
+    let names=[];try{names=JSON.parse(localStorage.getItem("zad_sadaqa")||"[]")}catch(e){}
+    if(!names.includes(v))names.unshift(v);
+    localStorage.setItem("zad_sadaqa",JSON.stringify(names));
+    document.getElementById("sadaqa-input").value="";load();showToast("تقبل الله دعاءك ♡");
   };
+  document.getElementById("sadaqa-input").addEventListener("keydown",e=>{if(e.key==="Enter")document.getElementById("sadaqa-add").click()});
   load();
 }
 </script>
-
 <script src="js/quran-data.js"></script>
 <script src="js/layout.js"></script>
 </body>

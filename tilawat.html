@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>التلاوات | زاد الآخرة</title>
+<title>المكتبة الصوتية - التلاوات | زاد الآخرة</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🕌</text></svg>">
 <link rel="stylesheet" href="css/style.css">
 </head>
@@ -11,60 +11,128 @@
 <script>
 function renderPage(){
   const c = document.getElementById("page-content");
+
+  // مختارات حقيقية لكل قارئ في القائمة بلا استثناء، من نفس مصادر الموقع
+  // (mp3quran للمرتل والمجود، وأرشيف البنا المجود)، وكلها تعمل داخل الموقع.
+  const POOL = [1,2,12,18,19,20,25,33,36,40,50,55,56,67,78,93,97,112,114,9];
+  const picks = [];
+  RECITERS.forEach((r, ri)=>{
+    for(let k=0;k<6;k++){
+      picks.push({num: POOL[(ri*3 + k*7) % POOL.length], rid: r.id});
+    }
+  });
+
   c.innerHTML = `
     <div class="page-heading" id="recitations">
       <h1>المكتبة الصوتية - التلاوات</h1>
-      <p>مختارات من أجمل التلاوات القرآنية بأصوات نخبة من القراء</p>
+      <p>مختارات من أجمل التلاوات بأصوات ${RECITERS.length} قارئًا، وتسجيلات نادرة، والمصحف كاملًا 114 سورة بصوت القارئ الذي تختاره — كلها تعمل داخل الموقع</p>
     </div>
     <div class="filter-bar">
       <select id="reciter-filter"><option value="">كل القراء</option></select>
+      <input type="text" id="tilawat-search" placeholder="ابحث عن سورة أو قارئ...">
     </div>
+
+    <h2 style="color:var(--gold-light);margin:18px 0 12px">مختارات المكتبة</h2>
     <div class="list-rows" id="tilawat-list"></div>
+
+    <h2 style="color:var(--gold-light);margin:28px 0 12px">تسجيلات نادرة — الشيخ محمد الليثي</h2>
+    <div class="list-rows" id="laithi-list"></div>
+
+    <h2 style="color:var(--gold-light);margin:28px 0 12px">المصحف كاملًا بصوت قارئ</h2>
+    <div class="filter-bar">
+      <select id="full-reciter"></select>
+      <input type="text" id="full-search" placeholder="ابحث عن سورة في المصحف الكامل...">
+    </div>
+    <div class="list-rows" id="full-list"></div>
   `;
 
   const filter = document.getElementById("reciter-filter");
+  const fullSel = document.getElementById("full-reciter");
   RECITERS.forEach(r=>{
     const o = document.createElement("option"); o.value=r.id; o.textContent=r.name;
     filter.appendChild(o);
+    const o2 = document.createElement("option"); o2.value=r.id; o2.textContent=r.name;
+    fullSel.appendChild(o2);
   });
 
-  // مختارات متنوعة (رقم السورة + القارئ)
-  const picks = [
-    [1,"husr"],[2,"ajm"],[3,"sds"],[18,"jhn"],[19,"afs"],[20,"minsh"],
-    [36,"minsh"],[55,"sds"],[56,"husr"],[67,"afs"],[78,"ajm"],[93,"jhn"],
-    [97,"husr"],[112,"afs"],[114,"minsh"],[36,"jhn"],[9,"sds"],[12,"husr"]
-  ];
-
-  function render(){
-    const list = document.getElementById("tilawat-list");
-    list.innerHTML = "";
-    const fid = filter.value;
-    const filtered = picks.filter(p=> !fid || p[1]===fid);
-    const queue = filtered.map(([num,rid])=>{
-      const r = RECITERS.find(x=>x.id===rid);
-      return {title:`سورة ${SURAHS[num-1][0]}`, subtitle:r.name, url:surahAudioUrl(rid,num)};
-    });
-    if(!filtered.length){ list.innerHTML = `<div class="empty-msg">لا توجد نتائج لهذا القارئ حاليًا</div>`; return; }
-    filtered.forEach(([num,rid], idx)=>{
-      const r = RECITERS.find(x=>x.id===rid);
-      const row = document.createElement("div");
-      row.className = "row-item";
-      row.innerHTML = `
-        <div class="row-left">
-          <div class="row-num">${num}</div>
-          <div>
-            <div class="row-title">سورة ${SURAHS[num-1][0]}</div>
-            <div class="row-sub">${r.name}</div>
-          </div>
+  function rowEl(num, title, sub, queue, idx){
+    const row = document.createElement("div");
+    row.className = "row-item";
+    row.innerHTML = `
+      <div class="row-left">
+        <div class="row-num">${num}</div>
+        <div>
+          <div class="row-title">${title}</div>
+          <div class="row-sub">${sub}</div>
         </div>
-        <div class="row-play">▶</div>
-      `;
-      row.onclick = ()=>playQueue(queue, idx);
-      list.appendChild(row);
+      </div>
+      <div class="row-play">▶</div>`;
+    row.onclick = ()=>playQueue(queue, idx);
+    return row;
+  }
+
+  function renderPicks(){
+    const list = document.getElementById("tilawat-list");
+    const fid = filter.value;
+    const q = document.getElementById("tilawat-search").value.trim();
+    const filtered = picks.filter(p=>{
+      const r = RECITERS.find(x=>x.id===p.rid);
+      if(fid && p.rid!==fid) return false;
+      if(q && !SURAHS[p.num-1][0].includes(q) && !r.name.includes(q)) return false;
+      return true;
+    });
+    const queue = filtered.map(p=>{
+      const r = RECITERS.find(x=>x.id===p.rid);
+      return {title:`سورة ${SURAHS[p.num-1][0]}`, subtitle:r.name, url:surahAudioUrl(p.rid,p.num)};
+    });
+    list.innerHTML = "";
+    if(!filtered.length){ list.innerHTML = `<div class="empty-msg">لا توجد نتائج مطابقة لبحثك</div>`; return; }
+    filtered.forEach((p, idx)=>{
+      const r = RECITERS.find(x=>x.id===p.rid);
+      list.appendChild(rowEl(p.num, `سورة ${SURAHS[p.num-1][0]}`, r.name, queue, idx));
     });
   }
-  filter.onchange = render;
-  render();
+
+  function renderLaithi(){
+    const list = document.getElementById("laithi-list");
+    const q = document.getElementById("tilawat-search").value.trim();
+    const fid = filter.value;
+    const items = LAITHI_TRACKS.filter(t=> !q || t.title.includes(q) || "محمد الليثي".includes(q));
+    const queue = items.map(t=>({title:t.title, subtitle:"الشيخ محمد الليثي", url:LAITHI_BASE + t.file}));
+    list.innerHTML = "";
+    if(fid && fid!=="laithi" && q===""){
+      // عند اختيار قارئ آخر تبقى التسجيلات النادرة ظاهرة لأنها قسم مستقل
+    }
+    if(!items.length){ list.innerHTML = `<div class="empty-msg">لا توجد نتائج مطابقة لبحثك</div>`; return; }
+    items.forEach((t, idx)=>{
+      list.appendChild(rowEl("۞", t.title, "الشيخ محمد الليثي — تسجيل نادر", queue, idx));
+    });
+  }
+
+  function renderFull(){
+    const list = document.getElementById("full-list");
+    const rid = fullSel.value;
+    const r = RECITERS.find(x=>x.id===rid);
+    const q = document.getElementById("full-search").value.trim();
+    const queue = SURAHS.map((s,i)=>({title:`سورة ${s[0]}`, subtitle:r.name, url:surahAudioUrl(rid,i+1)}));
+    list.innerHTML = "";
+    let shown = 0;
+    SURAHS.forEach((s,i)=>{
+      if(q && !s[0].includes(q)) return;
+      shown++;
+      list.appendChild(rowEl(i+1, `سورة ${s[0]}`, `${s[1]} آية · ${s[2]} · ${r.name}`, queue, i));
+    });
+    if(!shown) list.innerHTML = `<div class="empty-msg">لا توجد سورة مطابقة لبحثك</div>`;
+  }
+
+  filter.onchange = ()=>{
+    if(filter.value) fullSel.value = filter.value;
+    renderPicks(); renderLaithi(); renderFull();
+  };
+  document.getElementById("tilawat-search").oninput = ()=>{ renderPicks(); renderLaithi(); };
+  fullSel.onchange = renderFull;
+  document.getElementById("full-search").oninput = renderFull;
+  renderPicks(); renderLaithi(); renderFull();
 }
 </script>
 

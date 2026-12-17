@@ -10,56 +10,30 @@
 <body>
 <script>
 function renderPage(){
-  const c = document.getElementById("page-content");
-  c.innerHTML = `
+  const c=document.getElementById("page-content");
+  c.innerHTML=`
     <div class="page-heading">
       <h1>حفلات خارجية</h1>
-      <p>تسجيلات حفلات ومجالس نادرة بأصوات كبار قراء العصر الذهبي للتلاوة المصرية</p>
+      <p>تسجيلات نادرة للشيخ محمد الليثي، ومختارات مجودة بأصوات كبار القراء — كلها تعمل داخل الموقع</p>
     </div>
-    <div class="card-grid" id="ext-grid"></div>
-  `;
-
-  // الشيخ محمد الليثي: تسجيلات نادرة حقيقية
-  const laithiItems = LAITHI_TRACKS.map(t=>({
-    title:"الليثي - " + t.title, reciter:"الشيخ محمد الليثي", url: LAITHI_BASE + t.file
-  }));
-
-  // الشيخ محمود علي البنا: مختارات من المصحف المجود الكامل (أسلوب الحفلات)
-  const bannaPicks = [12,18,19,36,55,67].map(num=>({
-    title:"البنا - سورة " + SURAHS[num-1][0], reciter:"محمود علي البنا (مجود)",
-    url: surahAudioUrl("banna_mojawwad", num)
-  }));
-
-  // قراء حفلات آخرون (نسخ مجودة حقيقية من mp3quran)
-  const others = [
-    {title:"مجلس قرآني نادر - سورة يوسف", reciterId:"husr_mojawwad", num:12},
-    {title:"حفل تاريخي - سورة الإسراء", reciterId:"minsh_mojawwad", num:17},
-    {title:"تلاوة مجودة - سورة مريم", reciterId:"jhn", num:19},
-    {title:"أمسية قرآنية - سورة الفرقان", reciterId:"tblawi", num:25},
-    {title:"تسجيل إذاعي نادر - سورة الأحزاب", reciterId:"mustafa", num:33},
-    {title:"حفل ختم القرآن - سورة يس", reciterId:"minsh_mojawwad", num:36},
-  ].map(e=>({title:e.title, reciter:RECITERS.find(r=>r.id===e.reciterId).name, url:surahAudioUrl(e.reciterId,e.num)}));
-
-  const all = [...laithiItems, ...bannaPicks, ...others];
-  const queue = all.map(e=>({title:e.title, subtitle:e.reciter, url:e.url}));
-
-  const grid = document.getElementById("ext-grid");
+    <div class="card-grid" id="ext-grid"></div>`;
+  const laithiItems=LAITHI_TRACKS.map(t=>({title:"الليثي - "+t.title,reciter:"الشيخ محمد الليثي — تسجيل نادر",url:LAITHI_BASE+t.file}));
+  const bannaPicks=[12,18,19,36,55,67].map(num=>({title:"البنا - سورة "+SURAHS[num-1][0],reciter:"محمود علي البنا (مجود)",url:surahAudioUrl("banna_mojawwad",num)}));
+  const others=[
+    {reciterId:"husr_mojawwad",num:12},{reciterId:"minsh_mojawwad",num:17},
+    {reciterId:"jhn",num:19},{reciterId:"tblawi",num:25},
+    {reciterId:"mustafa",num:33},{reciterId:"minsh_mojawwad",num:36}
+  ].map(e=>({title:"سورة "+SURAHS[e.num-1][0],reciter:RECITERS.find(r=>r.id===e.reciterId).name,url:surahAudioUrl(e.reciterId,e.num)}));
+  const all=[...laithiItems,...bannaPicks,...others];
+  const queue=all.map(e=>({title:e.title,subtitle:e.reciter,url:e.url}));
+  const grid=document.getElementById("ext-grid");
   all.forEach((e,idx)=>{
-    const card = document.createElement("div");
-    card.className = "lib-card";
-    card.style.cursor = "pointer";
-    card.innerHTML = `
-      <div class="thumb" style="background-image:url('https://commons.wikimedia.org/wiki/Special:FilePath/Microphone%20on%20stage.jpg')"></div>
-      <div class="body">
-        <h3>${e.title}</h3>
-        <p><span>${e.reciter}</span><span>▶ استماع</span></p>
-      </div>`;
-    card.onclick = ()=>playQueue(queue, idx);
-    grid.appendChild(card);
+    const card=document.createElement("div");card.className="lib-card";card.style.cursor="pointer";card.title="تشغيل "+e.title;
+    card.innerHTML=`<div class="thumb" style="display:flex;align-items:center;justify-content:center;font-size:2.6rem;color:#e8c96a">۞</div><div class="body"><h3>${e.title}</h3><p><span>${e.reciter}</span><span>▶ استماع</span></p></div>`;
+    card.onclick=()=>playQueue(queue,idx);grid.appendChild(card);
   });
 }
 </script>
-
 <script src="js/quran-data.js"></script>
 <script src="js/layout.js"></script>
 </body>

@@ -10,136 +10,87 @@
 <body>
 <script>
 function renderPage(){
-  const c = document.getElementById("page-content");
-  c.innerHTML = `
-    <div class="page-heading">
-      <h1>الإعدادات</h1>
-      <p>خصّص تجربتك داخل زاد الآخرة</p>
-    </div>
+  const c=document.getElementById("page-content");
+  c.innerHTML=`
+    <div class="page-heading"><h1>الإعدادات</h1><p>خصّص تجربتك داخل زاد الآخرة</p></div>
+    <div class="text-card"><h3 style="color:var(--gold-light);margin-bottom:14px;">القارئ الافتراضي</h3><select id="default-reciter" aria-label="القارئ الافتراضي" style="width:100%;background:var(--bg-elevated);border:1px solid var(--border);color:var(--text-main);padding:12px 16px;border-radius:10px;"></select></div>
     <div class="text-card">
-      <h3 style="color:var(--gold-light); margin-bottom:14px;">القارئ الافتراضي</h3>
-      <select id="default-reciter" style="width:100%; background:var(--bg-elevated); border:1px solid var(--border); color:var(--text-main); padding:12px 16px; border-radius:10px;"></select>
-    </div>
-    <div class="text-card">
-      <h3 style="color:var(--gold-light); margin-bottom:10px;">الموقع (لحساب مواقيت الصلاة)</h3>
-      <p style="color:var(--text-muted); font-size:.85rem; margin-bottom:14px;" id="current-location-label">جارٍ التحقق...</p>
-      <div style="display:flex; gap:8px; margin-bottom:10px;">
-        <input id="location-search" placeholder="اكتب اسم المدينة (مثال: القاهرة، الرياض، دبي)" style="flex:1; background:var(--bg-elevated); border:1px solid var(--border); color:var(--text-main); padding:12px 16px; border-radius:10px;">
-        <button id="location-search-btn" class="hero-btn">بحث</button>
+      <h3 style="color:var(--gold-light);margin-bottom:10px;">الموقع (لحساب مواقيت الصلاة)</h3>
+      <p style="color:var(--text-muted);font-size:.85rem;margin-bottom:14px;" id="current-location-label">جارٍ التحقق...</p>
+      <div style="display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap;">
+        <input id="location-search" placeholder="اكتب اسم المدينة (مثال: القاهرة، الدوحة، الرياض)" aria-label="اسم المدينة" style="flex:1;min-width:220px;background:var(--bg-elevated);border:1px solid var(--border);color:var(--text-main);padding:12px 16px;border-radius:10px;">
+        <button id="location-search-btn" class="hero-btn" type="button">بحث</button>
       </div>
-      <button id="use-gps-btn" style="width:100%; padding:11px; border-radius:10px; background:var(--bg-elevated); border:1px solid var(--border); color:var(--text-main); font-weight:700;">📍 استخدام موقعي الحالي (GPS)</button>
+      <button id="use-gps-btn" type="button" style="width:100%;padding:11px;border-radius:10px;background:var(--bg-elevated);border:1px solid var(--border);color:var(--text-main);font-weight:700;cursor:pointer;">◎ استخدام موقعي الحالي (GPS)</button>
     </div>
-    <div class="text-card">
-      <h3 style="color:var(--gold-light); margin-bottom:14px;">طريقة حساب مواقيت الصلاة</h3>
-      <select id="calc-method" style="width:100%; background:var(--bg-elevated); border:1px solid var(--border); color:var(--text-main); padding:12px 16px; border-radius:10px;">
-        <option value="4">أم القرى - مكة المكرمة</option>
+    <div class="text-card"><h3 style="color:var(--gold-light);margin-bottom:14px;">طريقة حساب مواقيت الصلاة</h3>
+      <select id="calc-method" aria-label="طريقة حساب مواقيت الصلاة" style="width:100%;background:var(--bg-elevated);border:1px solid var(--border);color:var(--text-main);padding:12px 16px;border-radius:10px;">
+        <option value="10">قطر</option>
         <option value="5">الهيئة المصرية العامة للمساحة</option>
-        <option value="2">الجمعية الإسلامية لأمريكا الشمالية (ISNA)</option>
+        <option value="4">أم القرى - مكة المكرمة</option>
         <option value="3">رابطة العالم الإسلامي</option>
+        <option value="2">الجمعية الإسلامية لأمريكا الشمالية (ISNA)</option>
       </select>
     </div>
     <div class="text-card">
-      <h3 style="color:var(--gold-light); margin-bottom:10px;">إفراغ بيانات الموقع المحلية</h3>
-      <p style="color:var(--text-muted); font-size:.85rem; margin-bottom:14px;">يحذف هذا الخيار قائمة المفضلة وأسماء الصدقة الجارية المحفوظة في متصفحك فقط.</p>
-      <button class="hero-btn" id="clear-data">حذف البيانات المحلية</button>
-    </div>
-  `;
-
-  const sel = document.getElementById("default-reciter");
-  RECITERS.forEach(r=>{ const o=document.createElement("option"); o.value=r.id; o.textContent=r.name; sel.appendChild(o); });
-  sel.value = localStorage.getItem("zad_default_reciter") || RECITERS[0].id;
-  sel.onchange = ()=>{ localStorage.setItem("zad_default_reciter", sel.value); showToast("تم الحفظ"); };
-
-  // ---- الموقع (لحساب مواقيت الصلاة) ----
+      <h3 style="color:var(--gold-light);margin-bottom:10px;">إفراغ بيانات الموقع المحلية</h3>
+      <p style="color:var(--text-muted);font-size:.85rem;margin-bottom:14px;">يحذف المفضلة وأسماء الصدقة الجارية والموقع والقارئ الافتراضي وطريقة الحساب المحفوظة في متصفحك فقط.</p>
+      <button class="hero-btn" id="clear-data" type="button">حذف البيانات المحلية</button>
+    </div>`;
+  const sel=document.getElementById("default-reciter");
+  RECITERS.forEach(r=>{const o=document.createElement("option");o.value=r.id;o.textContent=r.name;sel.appendChild(o)});
+  sel.value=localStorage.getItem("zad_default_reciter")||RECITERS[0].id;
+  sel.onchange=()=>{localStorage.setItem("zad_default_reciter",sel.value);showToast("تم حفظ القارئ الافتراضي")};
   function renderCurrentLocationLabel(){
-    const lbl = document.getElementById("current-location-label");
-    if(!lbl) return;
-    const saved = localStorage.getItem("zad_location");
-    if(saved){
-      try{
-        const loc = JSON.parse(saved);
-        lbl.textContent = "الموقع الحالي: " + (loc.label || "محفوظ يدويًا");
-      }catch(e){ lbl.textContent = "الموقع الحالي: تحديد تلقائي (GPS)"; }
-    } else {
-      lbl.textContent = "الموقع الحالي: تحديد تلقائي (GPS)";
-    }
+    const lbl=document.getElementById("current-location-label");if(!lbl)return;
+    const saved=localStorage.getItem("zad_location");
+    if(saved){try{const loc=JSON.parse(saved);lbl.textContent="الموقع الحالي: "+(loc.label||"محفوظ يدويًا");return}catch(e){}}
+    lbl.textContent="الموقع الحالي: تحديد تلقائي (GPS)، والقاهرة افتراضيًا عند الرفض";
   }
   renderCurrentLocationLabel();
-
-  const searchBtn = document.getElementById("location-search-btn");
-  const searchInput = document.getElementById("location-search");
+  const searchBtn=document.getElementById("location-search-btn"),searchInput=document.getElementById("location-search");
   async function doLocationSearch(){
-    const q = searchInput.value.trim();
-    if(!q){ showToast("اكتب اسم مدينة أولاً"); return; }
-    searchBtn.textContent = "جارٍ البحث...";
-    searchBtn.disabled = true;
+    const q=searchInput.value.trim();if(!q){showToast("اكتب اسم مدينة أولًا");return}
+    searchBtn.textContent="جارٍ البحث...";searchBtn.disabled=true;
     try{
-      const res = await fetch(`https://nominatim.openstreetmap.org/search?format=json&limit=1&accept-language=ar&q=${encodeURIComponent(q)}`);
-      const data = await res.json();
-      if(!data || !data.length){
-        showToast("لم يتم العثور على هذا المكان، جرّب اسمًا مختلفًا");
-      } else {
-        const place = data[0];
-        const loc = {
-          label: (place.display_name || q).split(",")[0].trim(),
-          lat: parseFloat(place.lat),
-          lng: parseFloat(place.lon)
-        };
-        localStorage.setItem("zad_location", JSON.stringify(loc));
-        renderCurrentLocationLabel();
-        showToast("تم حفظ الموقع: " + loc.label + " — سيُطبَّق في الصفحة الرئيسية");
-        searchInput.value = "";
+      const res=await fetch("https://geocoding-api.open-meteo.com/v1/search?count=1&language=ar&format=json&name="+encodeURIComponent(q));
+      if(!res.ok)throw new Error("geocode");
+      const data=await res.json();
+      if(!data.results||!data.results.length)showToast("لم يتم العثور على هذا المكان، جرّب اسمًا مختلفًا");
+      else{
+        const p=data.results[0],loc={label:[p.name,p.country].filter(Boolean).join("، "),lat:p.latitude,lng:p.longitude};
+        localStorage.setItem("zad_location",JSON.stringify(loc));renderCurrentLocationLabel();
+        showToast("تم حفظ الموقع: "+loc.label);searchInput.value="";
       }
-    }catch(e){
-      showToast("تعذّر البحث، تحقق من اتصال الإنترنت");
-    }
-    searchBtn.textContent = "بحث";
-    searchBtn.disabled = false;
+    }catch(e){showToast("تعذّر البحث، تحقق من اتصال الإنترنت")}
+    searchBtn.textContent="بحث";searchBtn.disabled=false;
   }
-  searchBtn.onclick = doLocationSearch;
-  searchInput.addEventListener("keydown", (e)=>{ if(e.key === "Enter") doLocationSearch(); });
-
-  document.getElementById("use-gps-btn").onclick = ()=>{
-    const btn = document.getElementById("use-gps-btn");
-    if(!navigator.geolocation){
-      showToast("متصفحك لا يدعم تحديد الموقع");
-      return;
-    }
-    btn.textContent = "⏳ جارٍ طلب الإذن...";
-    btn.disabled = true;
+  searchBtn.onclick=doLocationSearch;
+  searchInput.addEventListener("keydown",e=>{if(e.key==="Enter")doLocationSearch()});
+  document.getElementById("use-gps-btn").onclick=()=>{
+    const btn=document.getElementById("use-gps-btn");
+    if(!navigator.geolocation){showToast("متصفحك لا يدعم تحديد الموقع");return}
+    btn.textContent="⏳ جارٍ طلب الإذن...";btn.disabled=true;
     navigator.geolocation.getCurrentPosition(
-      (pos)=>{
-        localStorage.removeItem("zad_location"); // نرجع للوضع التلقائي، والمتصفح هيحفظ إذنه بنفسه
-        renderCurrentLocationLabel();
-        showToast("تم تفعيل GPS بنجاح ✅ — سيُطبَّق في الصفحة الرئيسية");
-        btn.textContent = "📍 استخدام موقعي الحالي (GPS)";
-        btn.disabled = false;
-      },
-      (err)=>{
-        let msg = "تعذّر الحصول على الموقع";
-        if(err.code === 1) msg = "تم رفض إذن الموقع من إعدادات المتصفح — افتح إعدادات الموقع في المتصفح وفعّل إذن الموقع لهذا الموقع يدويًا";
-        else if(err.code === 2) msg = "تعذّر تحديد موقعك حاليًا (تحقق من تفعيل GPS بالجهاز)";
-        else if(err.code === 3) msg = "انتهت مهلة تحديد الموقع، حاول مرة أخرى";
-        showToast(msg);
-        btn.textContent = "📍 استخدام موقعي الحالي (GPS)";
-        btn.disabled = false;
-      },
-      {timeout: 15000}
+      ()=>{localStorage.removeItem("zad_location");renderCurrentLocationLabel();showToast("تم تفعيل GPS بنجاح");btn.textContent="◎ استخدام موقعي الحالي (GPS)";btn.disabled=false},
+      err=>{
+        let msg="تعذّر الحصول على الموقع";
+        if(err.code===1)msg="تم رفض إذن الموقع من إعدادات المتصفح — فعّل إذن الموقع لهذا الموقع يدويًا";
+        else if(err.code===2)msg="تعذّر تحديد موقعك حاليًا";
+        else if(err.code===3)msg="انتهت مهلة تحديد الموقع، حاول مرة أخرى";
+        showToast(msg);btn.textContent="◎ استخدام موقعي الحالي (GPS)";btn.disabled=false;
+      },{timeout:15000}
     );
   };
-
-  const method = document.getElementById("calc-method");
-  method.value = localStorage.getItem("zad_calc_method") || "4";
-  method.onchange = ()=>{ localStorage.setItem("zad_calc_method", method.value); showToast("سيتم تطبيق التغيير عند إعادة تحميل الصفحة"); };
-
-  document.getElementById("clear-data").onclick = ()=>{
-    localStorage.removeItem("zad_favorites");
-    localStorage.removeItem("zad_sadaqa");
-    showToast("تم حذف البيانات المحلية");
+  const method=document.getElementById("calc-method");
+  method.value=localStorage.getItem("zad_calc_method")||"4";
+  method.onchange=()=>{localStorage.setItem("zad_calc_method",method.value);showToast("تم حفظ طريقة الحساب")};
+  document.getElementById("clear-data").onclick=()=>{
+    ["zad_favorites","zad_sadaqa","zad_location","zad_default_reciter","zad_calc_method","zad_audio_autoplay"].forEach(k=>localStorage.removeItem(k));
+    renderCurrentLocationLabel();sel.value=RECITERS[0].id;method.value="4";showToast("تم حذف البيانات المحلية");
   };
 }
 </script>
-
 <script src="js/quran-data.js"></script>
 <script src="js/layout.js"></script>
 </body>
