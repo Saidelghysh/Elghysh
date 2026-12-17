@@ -25,7 +25,7 @@ function renderPage(){
     </div>
     <div class="list-rows" id="sadaqa-list"></div>
   `;
-  const PINNED_NAME = "الحاج عبدالحميد إبراهيم الغايش";
+  const PINNED_NAME = "الحاج عبد الحميد إبراهيم الغايش";
   function load(){
     let names = JSON.parse(localStorage.getItem("zad_sadaqa")||"[]");
     names = names.filter(n=>n!==PINNED_NAME);

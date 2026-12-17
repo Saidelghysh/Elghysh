@@ -3,17 +3,17 @@
    ========================================================= */
 
 const NAV_ITEMS = [
-  {href:"index.html", label:"الرئيسية", icon:"🏠"},
-  {href:"quran.html", label:"القرآن الكريم", icon:"📖"},
-  {href:"tilawat.html", label:"المكتبة الصوتية", icon:"🎧"},
-  {href:"external.html", label:"الحفلات الخارجية", icon:"🕌"},
-  {href:"ibtihalat.html", label:"الابتهالات", icon:"🎵"},
-  {href:"khawatir.html", label:"خواطر الشعراوي", icon:"✍️"},
-  {href:"azkar.html", label:"الأذكار", icon:"📿"},
-  {href:"adhan.html", label:"مواقيت الصلاة", icon:"🕋"},
-  {href:"sadaqa.html", label:"الصدقة الجارية", icon:"💚"},
-  {href:"favorites.html", label:"المفضلة", icon:"⭐"},
-  {href:"settings.html", label:"الإعدادات", icon:"⚙️"},
+  {href:"index.html", label:"الرئيسية", icon:"۞"},
+  {href:"quran.html", label:"القرآن الكريم", icon:"☾"},
+  {href:"tilawat.html", label:"المكتبة الصوتية", icon:"◉"},
+  {href:"external.html", label:"الحفلات الخارجية", icon:"۞"},
+  {href:"ibtihalat.html", label:"الابتهالات", icon:"♫"},
+  {href:"khawatir.html", label:"خواطر الشعراوي", icon:"✎"},
+  {href:"azkar.html", label:"الأذكار", icon:"◎"},
+  {href:"adhan.html", label:"مواقيت الصلاة", icon:"☾"},
+  {href:"sadaqa.html", label:"الصدقة الجارية", icon:"♡"},
+  {href:"favorites.html", label:"المفضلة", icon:"★"},
+  {href:"settings.html", label:"الإعدادات", icon:"⚙"},
 ];
 
 const PRAYER_NAMES = {
@@ -48,20 +48,14 @@ function buildShell(){
         <button class="top-icon-btn" id="settings-btn" aria-label="الإعدادات" onclick="location.href='settings.html'">⚙</button>
       </div>
     </aside>
+    <div class="app-strip"><div class="app-strip-in"><strong>حمّل التطبيق</strong><span>وخذ زادك معك أينما كنت</span><a class="app-download" href="https://github.com/Saidelghysh/Zad-Elakhera-Releases/releases/latest/download/app-release.apk">⬇ تحميل التطبيق</a></div></div>
+    <div class="sadaqa-strip"><span class="sadaqa-ico-sm">♡</span><strong>صدقة جارية</strong><span>ساهم في نشر العلم الشرعي ولك مثل أجر كل مستمع وقارئ — صدقة جارية على روح الحاج عبد الحميد إبراهيم الغايش، لكل من نشرها وانتفع بها</span><a href="sadaqa.html">ساهم الآن ←</a></div>
 
     <main id="main-col">
       <div id="page-content"></div>
     </main>
 
-    <footer id="site-footer">
-      <div class="visitor-counter">
-        <span class="vc-label">عدد زوار الموقع</span>
-        <img src="https://visitor-badge.laobi.icu/badge?page_id=saidelghysh.zad-elakhera&left_text=Visitors&left_color=0c1424&right_color=c9a961&format=true"
-             alt="عداد زوار الموقع" loading="lazy" onerror="this.style.display='none'; document.getElementById('vc-fallback').style.display='inline';">
-        <span id="vc-fallback" style="display:none; color:var(--text-muted); font-size:.78rem;">تعذّر تحميل العداد الآن</span>
-      </div>
-      <div class="footer-note">زاد الآخرة 🕌 صدقة جارية لوجه الله تعالى</div>
-    </footer>
+    <footer id="site-footer"><div class="footer-grid"><div><div class="brand"><div class="brand-icon">۞</div><div><h1>زاد الآخرة</h1><span>زادك اليومي إلى الله</span></div></div><p>منصة إسلامية لنشر القرآن والسنة بفهم سلف الأمة، زادك اليومي لطريق الآخرة.</p><p><a href="https://www.instagram.com/elghysh/">إنستجرام @elghysh</a> · <a href="https://facebook.com/Accountant.maneger">فيسبوك</a></p></div><div><h4>أقسام إضافية</h4><a href="khawatir.html">خواطر الشعراوي</a><a href="tilawat.html">المكتبة الصوتية</a><a href="adhan.html">مواقيت الصلاة</a><a href="azkar.html">الأذكار</a></div><div><h4>تواصل معنا</h4><a href="index.html">الرئيسية</a><a href="quran.html">القرآن الكريم</a><a href="ibtihalat.html">الابتهالات</a><a href="sadaqa.html">الصدقة الجارية</a></div></div><div class="footer-note">© 2026 زاد الآخرة — جميع الحقوق محفوظة · صدقة جارية لوجه الله تعالى</div></footer>
 
     <div id="player-bar">
       <div class="p-track">
@@ -169,7 +163,7 @@ function showToast(msg){
   if(!t){
     t = document.createElement("div");
     t.id = "zad-toast";
-    t.style.cssText = "position:fixed;bottom:110px;left:50%;transform:translateX(-50%);background:#131f36;color:#f1eee6;padding:10px 20px;border-radius:20px;border:1px solid #c9a961;font-size:.85rem;z-index:9999;transition:opacity .3s;";
+    t.style.cssText = "position:fixed;bottom:110px;left:50%;transform:translateX(-50%);background:#064e3b;color:#fff8e6;padding:10px 20px;border-radius:20px;border:1px solid #c9a961;font-size:.85rem;z-index:9999;transition:opacity .3s;";
     document.body.appendChild(t);
   }
   t.textContent = msg;
@@ -320,7 +314,7 @@ function showLocationPrompt(){
   if(!sub || document.getElementById("enable-location-btn")) return;
   const btn = document.createElement("button");
   btn.id = "enable-location-btn";
-  btn.textContent = "📍 فعّل الموقع لمواقيت أدق";
+  btn.textContent = "فعّل موقعي لمواقيت أدق";
   btn.style.cssText = "display:block; width:100%; margin-top:8px; padding:8px; border-radius:8px; background:var(--gold-dim); border:1px solid var(--gold); color:var(--gold-light); font-size:.78rem; font-weight:700;";
   btn.onclick = ()=>{
     btn.textContent = "⏳ جارٍ الطلب...";
@@ -328,11 +322,11 @@ function showLocationPrompt(){
       pos => {
         loadPrayerTimes(pos.coords.latitude, pos.coords.longitude, "موقعك الحالي (GPS)");
         btn.remove();
-        showToast("تم تفعيل الموقع بنجاح ✅");
+        showToast("تم تفعيل الموقع بنجاح");
       },
       () => {
         showToast("لم تتم الموافقة — يمكنك تفعيلها من إعدادات المتصفح، أو اختيار مدينتك يدويًا من صفحة الإعدادات");
-        btn.textContent = "📍 فعّل الموقع لمواقيت أدق";
+        btn.textContent = "فعّل موقعي لمواقيت أدق";
       }
     );
   };
@@ -412,7 +406,7 @@ function toggleFavorite(item){
     showToast("تم الحذف من المفضلة");
   } else {
     list.push(item);
-    showToast("تمت الإضافة إلى المفضلة 💚");
+    showToast("تمت الإضافة إلى المفضلة");
   }
   saveFavorites(list);
 }
