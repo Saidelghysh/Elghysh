@@ -7,16 +7,15 @@
 <link rel="stylesheet" href="css/style.css">
 <style>
 /* Full-screen real Madinah mushaf page (604 pages, 15 lines, printed order) */
-body.mushaf-full{padding-bottom:0;background:#04382a}
+html,body{height:100%}body.mushaf-full{padding-bottom:0;background:#04382a;overflow:hidden}
 body.mushaf-full #app-shell{max-width:none;margin:0;padding:0}
-body.mushaf-full .app-strip,body.mushaf-full .sadaqa-strip,body.mushaf-full #site-footer,body.mushaf-full #player-bar{display:none!important}
-body.mushaf-full #topnav{margin:0;padding:6px 16px}
-.mushaf-stage{position:relative;height:calc(100dvh - 54px);display:flex;flex-direction:column;background:radial-gradient(circle at 50% 0%,#0a5c44,#04382a 70%)}
-.mushaf-toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center;padding:8px 12px;color:#f7f1df;font-weight:800;font-size:.92rem}
-.mushaf-toolbar button,.mushaf-toolbar select,.mushaf-toolbar input{padding:8px 14px;border-radius:20px;border:1px solid #c9a961;background:#0b4033;color:#f3d98b;font-weight:800;font-family:inherit}
-.mushaf-toolbar input{width:78px;text-align:center}
-.mushaf-toolbar .pos{color:#fff2d5;min-width:210px;text-align:center}
-.mushaf-view{position:relative;flex:1;min-height:0;display:flex;align-items:center;justify-content:center;overflow:auto;padding:4px 84px 10px}
+body.mushaf-full .app-strip,body.mushaf-full .sadaqa-strip,body.mushaf-full #site-footer,body.mushaf-full #player-bar,body.mushaf-full #topnav{display:none!important}
+.mushaf-stage{position:fixed;inset:0;height:100dvh;display:flex;flex-direction:column;background:radial-gradient(circle at 50% 0%,#0a5c44,#04382a 70%)}
+.mushaf-toolbar{display:flex;align-items:center;gap:6px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;height:42px;flex:0 0 42px;justify-content:center;padding:4px 8px;color:#f7f1df;font-weight:800;font-size:.82rem;white-space:nowrap}
+.mushaf-toolbar button,.mushaf-toolbar select,.mushaf-toolbar input{padding:4px 10px;font-size:.82rem;border-radius:20px;border:1px solid #c9a961;background:#0b4033;color:#f3d98b;font-weight:800;font-family:inherit}
+.mushaf-toolbar input{width:62px;text-align:center}
+.mushaf-toolbar .pos{color:#fff2d5;min-width:0;text-align:center}
+.mushaf-view{position:relative;flex:1;min-height:0;display:flex;align-items:center;justify-content:center;overflow:auto;padding:2px 76px}
 .mushaf-frame{background:#fffaf0;border:3px double #b8912f;border-radius:10px;box-shadow:0 18px 44px rgba(0,0,0,.45);height:100%;display:flex;align-items:center;justify-content:center}
 .mushaf-frame img{height:100%;width:auto;max-width:calc(100vw - 190px);object-fit:contain;display:block}
 .mushaf-frame.zoomed{height:auto}
@@ -59,7 +58,7 @@ function renderPage(){
   c.innerHTML=`
   <div class="mushaf-stage">
     <div class="mushaf-toolbar">
-      <button id="m-index-btn">☰ الفهرس</button>
+      <button onclick="location.href='index.html'">🏠 الرئيسية</button><button id="m-index-btn">☰ الفهرس</button>
       <span class="pos" id="m-pos"></span>
       <label>صفحة <input id="m-page-input" type="number" min="1" max="604"></label>
       <select id="m-surah-sel" aria-label="اختر سورة"></select>
@@ -77,14 +76,9 @@ function renderPage(){
       <aside class="mushaf-drawer" id="m-drawer">
         <h3>فهرس السور</h3>
         <input type="text" id="m-search" placeholder="ابحث عن سورة...">
-        <div class="mushaf-list" id="m-list"></div>
+        <div class="mushaf-list" id="m-list"></div><div class="mushaf-src">صفحات مصحف المدينة الحقيقية (604 صفحات · 15 سطرًا) — صور مولّدة بخطوط مجمع الملك فهد عبر Quran.com</div>
       </aside>
     </div>
-    <div class="mushaf-bottom">
-      <button id="m-prev2">› الصفحة السابقة</button>
-      <button id="m-next2">الصفحة التالية ‹</button>
-    </div>
-    <div class="mushaf-src">صفحات مصحف المدينة الحقيقية بترتيب المطبوع (604 صفحات · 15 سطرًا) — صور مولّدة بخطوط مجمع الملك فهد لطباعة المصحف الشريف عبر Quran.com · التقليب بأسهم لوحة المفاتيح أيضًا</div>
   </div>`;
   const $=id=>document.getElementById(id);
   const surahSel=$("m-surah-sel"), juzSel=$("m-juz-sel");
@@ -119,16 +113,16 @@ function renderPage(){
     img.alt="صفحة "+curPage+" من مصحف المدينة — سورة "+SURAHS[s][0];
     img.src=pageImg(curPage);
     [curPage-1,curPage+1].forEach(p=>{if(p>=1&&p<=604){const pre=new Image();pre.src=pageImg(p)}});
-    ["m-prev","m-prev2"].forEach(id=>$(id).disabled=curPage<=1);
-    ["m-next","m-next2"].forEach(id=>$(id).disabled=curPage>=604);
+    ["m-prev"].forEach(id=>$(id).disabled=curPage<=1);
+    ["m-next"].forEach(id=>$(id).disabled=curPage>=604);
     if(textMode)renderTextFallback();
     renderList($("m-search").value);
     saveBookmark();
   }
   function go(p){curPage=Math.min(604,Math.max(1,p));render();$("m-view").scrollTop=0}
   const prev=()=>go(curPage-1), next=()=>go(curPage+1);
-  $("m-prev").onclick=prev;$("m-prev2").onclick=prev;
-  $("m-next").onclick=next;$("m-next2").onclick=next;
+  $("m-prev").onclick=prev;
+  $("m-next").onclick=next;
   $("m-page-input").onchange=e=>go(parseInt(e.target.value,10)||1);
   surahSel.onchange=e=>go(QURAN_PAGES[parseInt(e.target.value,10)][0]);
   juzSel.onchange=e=>go(juzStartPage(parseInt(e.target.value,10)));
