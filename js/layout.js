@@ -13,7 +13,7 @@ const NAV_ITEMS=[
  {href:"settings.html",label:"الإعدادات",icon:"⚙"}
 ];
 const PRAYER_NAMES={Fajr:"الفجر",Sunrise:"الشروق",Dhuhr:"الظهر",Asr:"العصر",Maghrib:"المغرب",Isha:"العشاء"};
-let currentQueue=[],currentIndex=-1,shuffleOn=false,repeatMode=0,radioPlaying=false,radioSourceIndex=0,prayerTimer=null;
+let currentQueue=[],currentIndex=-1,shuffleOn=false,repeatMode=0,radioPlaying=false,radioSourceIndex=0,radioAttempt=0,radioSwitchAt=0,prayerTimer=null;
 const audioEl=new Audio();
 const RADIO_SOURCES=["https://radio.xecod.com/station/quran-cairo","https://stream.radiojar.com/8s5u5tpdtwzuv"];
 
@@ -184,11 +184,11 @@ function tryRadioSource(i){
  if(i>=RADIO_SOURCES.length){
   showToast("تعذّر الاتصال بالبث المباشر حاليًا، حاول لاحقًا");radioPlaying=false;syncPlayButtons();return;
  }
- radioSourceIndex=i;audioEl.src=RADIO_SOURCES[i];audioEl.load();
+ radioSourceIndex=i;const attempt=++radioAttempt;radioSwitchAt=Date.now();audioEl.src=RADIO_SOURCES[i];audioEl.load();
  if(el("pt-title"))el("pt-title").textContent="إذاعة القرآن الكريم من القاهرة";
  if(el("pt-sub"))el("pt-sub").textContent="بث مباشر — جارٍ الاتصال...";
  const p=audioEl.play();
- if(p&&p.catch)p.catch(()=>{if(radioPlaying)tryRadioSource(i+1)});
+ if(p&&p.catch)p.catch(()=>{if(radioPlaying&&attempt===radioAttempt)tryRadioSource(i+1)});
 }
 function toggleRadio(){
  if(!radioPlaying){radioPlaying=true;currentQueue=[];currentIndex=-1;tryRadioSource(0);if(el("radio-play"))el("radio-play").textContent="⏸";if(el("p-play"))el("p-play").textContent="⏸"}
@@ -217,7 +217,7 @@ function wirePlayer(){
  audioEl.addEventListener("playing",()=>{if(radioPlaying&&el("pt-sub"))el("pt-sub").textContent="بث مباشر";syncPlayButtons()});
  audioEl.addEventListener("pause",syncPlayButtons);
  audioEl.addEventListener("error",()=>{
-  if(radioPlaying)tryRadioSource(radioSourceIndex+1);
+  if(radioPlaying&&Date.now()-radioSwitchAt>1500)tryRadioSource(radioSourceIndex+1);
   else if(audioEl.src){showToast("تعذّر تحميل هذا المقطع، جرّب مقطعًا آخر");syncPlayButtons()}
  });
  audioEl.addEventListener("timeupdate",()=>{

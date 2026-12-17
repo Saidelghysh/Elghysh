@@ -27,13 +27,14 @@ function renderPage(){
     </div>
     <div class="list-rows" id="sadaqa-list"></div>`;
   const PINNED_NAME="الحاج عبد الحميد إبراهيم الغايش";
+  const esc=s=>s.replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
   function load(){
     let names=[];try{names=JSON.parse(localStorage.getItem("zad_sadaqa")||"[]")}catch(e){}
     names=names.filter(n=>n!==PINNED_NAME);
     const list=document.getElementById("sadaqa-list");list.innerHTML="";
     [PINNED_NAME,...names].forEach((n,i)=>{
       const row=document.createElement("div");row.className="row-item";row.style.cursor="default";
-      row.innerHTML=`<div><div class="row-title">♡ ${n}</div><div class="row-sub">اللهم اجعل هذا العمل نورًا له في قبره</div></div>${i?'<button type="button" class="row-play" title="حذف من قائمتك" aria-label="حذف من قائمتك">✕</button>':""}`;
+      row.innerHTML=`<div><div class="row-title">♡ ${esc(n)}</div><div class="row-sub">اللهم اجعل هذا العمل نورًا له في قبره</div></div>${i?'<button type="button" class="row-play" title="حذف من قائمتك" aria-label="حذف من قائمتك">✕</button>':""}`;
       const del=row.querySelector("button");
       if(del)del.onclick=()=>{let arr=[];try{arr=JSON.parse(localStorage.getItem("zad_sadaqa")||"[]")}catch(e){}arr=arr.filter(x=>x!==n);localStorage.setItem("zad_sadaqa",JSON.stringify(arr));load();showToast("تم الحذف من قائمتك")};
       list.appendChild(row);
