@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://saidelghysh.github.io/Elghysh/sitemap.xml
