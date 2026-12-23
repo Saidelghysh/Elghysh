@@ -1,15 +1,17 @@
 /* زاد الآخرة - الهيكل العام المشترك بين كل الصفحات */
 const NAV_ITEMS=[
- {href:"index.html",label:"الرئيسية",icon:"۞"},
+ {href:"index.html",label:"الرئيسية",icon:"⌂"},
  {href:"quran.html",label:"القرآن الكريم",icon:"☾"},
  {href:"tilawat.html",label:"المكتبة الصوتية",icon:"◉"},
- {href:"external.html",label:"الحفلات الخارجية",icon:"۞"},
- {href:"ibtihalat.html",label:"الابتهالات",icon:"♫"},
+ {href:"rare.html",label:"تلاوات نادرة",icon:"۞"},
+ {href:"umayyad.html",label:"المسجد الأموي",icon:"♜"},
+ {href:"external.html",label:"حفلات خارجية",icon:"♫"},
+ {href:"ibtihalat.html",label:"الابتهالات",icon:"★"},
  {href:"khawatir.html",label:"خواطر الشعراوي",icon:"✎"},
  {href:"azkar.html",label:"الأذكار",icon:"◎"},
- {href:"adhan.html",label:"مواقيت الصلاة",icon:"☾"},
- {href:"sadaqa.html",label:"الصدقة الجارية",icon:"♡"},
- {href:"favorites.html",label:"المفضلة",icon:"★"},
+ {href:"adhan.html",label:"الأذان ومواقيت الصلاة",icon:"☾"},
+ {href:"sadaqa.html",label:"صدقة جارية",icon:"♡"},
+ {href:"favorites.html",label:"المفضلة",icon:"♥"},
  {href:"settings.html",label:"الإعدادات",icon:"⚙"}
 ];
 const PRAYER_NAMES={Fajr:"الفجر",Sunrise:"الشروق",Dhuhr:"الظهر",Asr:"العصر",Maghrib:"المغرب",Isha:"العشاء"};
@@ -77,15 +79,23 @@ function buildShell(){
   <aside id="topnav" aria-label="القائمة الرئيسية">
     <a href="index.html" class="brand"><div class="brand-icon">۞</div><div><h1>زاد الآخرة</h1><span>خير الزاد ليوم المعاد</span></div></a>
     <nav class="nav-links">${NAV_ITEMS.map(it=>`<a href="${it.href}" class="${current===it.href?"active":""}"><span class="nav-ico">${it.icon}</span><span>${it.label}</span></a>`).join("")}</nav>
-    <div class="topnav-actions">
-      <div class="search-box"><span aria-hidden="true">⌕</span><input id="global-search" type="search" placeholder="ابحث في زاد الآخرة..." aria-label="ابحث في زاد الآخرة" autocomplete="off"><div id="search-results" hidden></div></div>
-      <button class="top-icon-btn" id="settings-btn" aria-label="الإعدادات" onclick="location.href='settings.html'">⚙</button>
+    <div class="sidebar-foot">
+      <a class="app-download" href="https://github.com/Saidelghysh/Zad-Elakhera-Releases/releases/latest/download/app-release.apk">⬇ تحميل التطبيق</a>
+      <p>صدقة جارية على روح الحاج عبد الحميد إبراهيم الغايش، ولكل من نشرها وانتفع بها</p>
     </div>
   </aside>
-  <div class="app-strip"><div class="app-strip-in"><strong>حمّل التطبيق</strong><span>وخذ زادك معك أينما كنت</span><a class="app-download" href="https://github.com/Saidelghysh/Zad-Elakhera-Releases/releases/latest/download/app-release.apk">⬇ تحميل التطبيق</a></div></div>
-  <div class="sadaqa-strip"><span class="sadaqa-ico-sm">♡</span><strong>صدقة جارية</strong><span>ساهم في نشر العلم الشرعي ولك مثل أجر كل مستمع وقارئ — صدقة جارية على روح الحاج عبد الحميد إبراهيم الغايش، لكل من نشرها وانتفع بها</span><a href="#" id="share-site">شارك</a></div>
+  <div id="content-wrap">
+  <div class="topbar">
+    <div class="topbar-icons">
+      <button class="top-icon-btn" id="settings-btn" aria-label="الإعدادات" onclick="location.href='settings.html'">⚙</button>
+      <a class="top-icon-btn" href="adhan.html" aria-label="مواقيت الصلاة">☾</a>
+      <button class="top-icon-btn" id="share-site" aria-label="مشاركة الموقع">↗</button>
+    </div>
+    <div class="search-box"><span aria-hidden="true">⌕</span><input id="global-search" type="search" placeholder="ابحث في زاد الآخرة..." aria-label="ابحث في زاد الآخرة" autocomplete="off"><div id="search-results" hidden></div></div>
+  </div>
   <main id="main-col"><div id="page-content"></div></main>
   <footer id="site-footer"><div class="footer-grid"><div><div class="brand"><div class="brand-icon">۞</div><div><h1>زاد الآخرة</h1><span>زادك اليومي إلى الله</span></div></div><p>منصة إسلامية لنشر القرآن والسنة، زادك اليومي لطريق الآخرة.</p><p><a href="https://www.instagram.com/elghysh/" target="_blank" rel="noopener">إنستجرام @elghysh</a> · <a href="https://facebook.com/Accountant.maneger" target="_blank" rel="noopener">فيسبوك</a></p></div><div><h4>أقسام إضافية</h4><a href="khawatir.html">خواطر الشعراوي</a><a href="tilawat.html">المكتبة الصوتية</a><a href="adhan.html">مواقيت الصلاة</a><a href="azkar.html">الأذكار</a></div><div><h4>تواصل معنا</h4><a href="index.html">الرئيسية</a><a href="quran.html">القرآن الكريم</a><a href="ibtihalat.html">الابتهالات</a><a href="sadaqa.html">الصدقة الجارية</a></div></div><div class="footer-note">© 2026 زاد الآخرة — جميع الحقوق محفوظة · صدقة جارية لوجه الله تعالى</div><div class="visitor-counter" style="display:flex;align-items:center;justify-content:center;gap:8px;padding:0 0 14px;font-size:.82rem;color:#c9a961"><span class="vc-label">عدد زوار الموقع</span><img src="https://visitor-badge.laobi.icu/badge?page_id=saidelghysh.zad-elakhera&left_text=Visitors&left_color=0c1424&right_color=c9a961&format=true" alt="عداد زوار الموقع" loading="lazy" style="height:20px" onerror="this.style.display='none';document.getElementById('vc-fallback').style.display='inline'"><span id="vc-fallback" style="display:none;font-size:.78rem">تعذّر تحميل العداد الآن</span></div></footer>
+  </div>
   <div id="player-bar">
     <div class="p-track"><img id="pt-cover" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23064e3b'/%3E%3Ctext x='50' y='66' font-size='46' text-anchor='middle' fill='%23e8c96a'%3E۞%3C/text%3E%3C/svg%3E" alt=""><div><div class="p-title" id="pt-title">لم يتم اختيار مقطع</div><div class="p-sub" id="pt-sub">زاد الآخرة</div></div></div>
     <div class="p-center">
@@ -242,10 +252,10 @@ function wirePlayer(){
  const dailyBtn=el("daily-audio-btn"),dailyNote=el("daily-audio-note");
  if(dailyBtn){
   dailyBtn.textContent="▶ استمع لسورة الرعد";
-  if(dailyNote)dailyNote.textContent="تلاوة سورة الرعد بصوت الشيخ مشاري راشد العفاسي";
+  if(dailyNote)dailyNote.textContent="تلاوة سورة الرعد بصوت الشيخ محمد صديق المنشاوي";
   dailyBtn.onclick=()=>{
    dailyBtn.textContent="⏳ جارٍ التشغيل...";
-   const p=playSingle("سورة الرعد","الشيخ مشاري راشد العفاسي","https://server8.mp3quran.net/afs/013.mp3");
+   const p=playSingle("سورة الرعد","الشيخ محمد صديق المنشاوي (مجود)","https://server10.mp3quran.net/minsh/Almusshaf-Al-Mojawwad/013.mp3");
    if(p&&p.then)p.then(()=>dailyBtn.textContent="⏸ السورة تعمل من المشغل أسفل الصفحة").catch(()=>dailyBtn.textContent="▶ استمع لسورة الرعد");
   };
  }
@@ -264,10 +274,10 @@ function initPrayerTimes(){
  if(saved){
   try{const loc=JSON.parse(saved);if(loc&&typeof loc.lat==="number"&&typeof loc.lng==="number"){loadPrayerTimes(loc.lat,loc.lng,loc.label||"موقع محفوظ");return}}catch(e){}
  }
- if(!navigator.geolocation){loadPrayerTimes(30.0444,31.2357,"القاهرة (افتراضي)");return}
+ if(!navigator.geolocation){loadPrayerTimes(25.2854,51.5310,"الدوحة");return}
  navigator.geolocation.getCurrentPosition(
   pos=>loadPrayerTimes(pos.coords.latitude,pos.coords.longitude,"موقعك الحالي (GPS)"),
-  ()=>{loadPrayerTimes(30.0444,31.2357,"القاهرة (افتراضي)");showLocationPrompt()}
+  ()=>{loadPrayerTimes(25.2854,51.5310,"الدوحة");showLocationPrompt()}
  );
 }
 function showLocationPrompt(){
@@ -290,6 +300,7 @@ function loadPrayerTimes(lat,lng,cityLabel){
  .then(r=>{if(!r.ok)throw new Error("prayer");return r.json()})
  .then(data=>{
   const t=data.data.timings;
+  if(el("prayer-date")&&data.data.date){const hd=data.data.date.hijri,gd=data.data.date.gregorian;el("prayer-date").textContent=`${hd.weekday.ar} ${hd.day} ${hd.month.ar} ${hd.year}هـ - ${gd.day} ${gd.month.en} ${gd.year}م`}
   if(el("prayer-location"))el("prayer-location").textContent=cityLabel;
   const list=el("prayer-list");list.innerHTML="";
   const now=new Date();let nextName=null,nextDate=null;

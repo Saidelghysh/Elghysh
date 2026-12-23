@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تلاوات المسجد الأموي | زاد الآخرة</title>
+<meta name="description" content="تلاوات موثقة من المسجد الأموي بدمشق بأصوات المنشاوي وعبد الباسط ومصطفى إسماعيل والشعشاعي، تعمل داخل موقع زاد الآخرة.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://saidelghysh.github.io/Elghysh/umayyad.html">
+<link rel="alternate" hreflang="ar" href="https://saidelghysh.github.io/Elghysh/umayyad.html">
+<link rel="alternate" hreflang="x-default" href="https://saidelghysh.github.io/Elghysh/umayyad.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="زاد الآخرة">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:title" content="تلاوات المسجد الأموي | زاد الآخرة">
+<meta property="og:description" content="تلاوات موثقة من المسجد الأموي بدمشق بأصوات المنشاوي وعبد الباسط ومصطفى إسماعيل والشعشاعي، تعمل داخل موقع زاد الآخرة.">
+<meta property="og:url" content="https://saidelghysh.github.io/Elghysh/umayyad.html">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="تلاوات المسجد الأموي | زاد الآخرة">
+<meta name="twitter:description" content="تلاوات موثقة من المسجد الأموي بدمشق بأصوات المنشاوي وعبد الباسط ومصطفى إسماعيل والشعشاعي، تعمل داخل موقع زاد الآخرة.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "تلاوات المسجد الأموي | زاد الآخرة", "description": "تلاوات موثقة من المسجد الأموي بدمشق بأصوات المنشاوي وعبد الباسط ومصطفى إسماعيل والشعشاعي، تعمل داخل موقع زاد الآخرة.", "url": "https://saidelghysh.github.io/Elghysh/umayyad.html", "inLanguage": "ar"}</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🕌</text></svg>">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<script>
+function renderPage(){
+  const c=document.getElementById("page-content");
+  const total=Object.values(UMAYYAD).reduce((a,v)=>a+v.length,0);
+  c.innerHTML=`
+    <div class="page-heading">
+      <h1>تلاوات المسجد الأموي</h1>
+      <p>${total} تلاوة من رحاب الجامع الأموي بدمشق بأصوات العظماء — نفس مجموعة تطبيق زاد الآخرة الموثقة المصدر، وكلها تعمل داخل الموقع</p>
+    </div>
+    <div id="umayyad-groups"></div>
+    <p class="source-note">تسجيل الشيخ محمود علي البنا من تلاوات سوريا، ولم يثبت أنه من المسجد الأموي تحديدًا فذُكر كما هو. المصدر: أرشيف الإنترنت (archive.org).</p>`;
+  const wrap=document.getElementById("umayyad-groups");
+  Object.entries(UMAYYAD).forEach(([name,items])=>{
+    const box=document.createElement("section");
+    box.className="reciter-group open";
+    const queue=items.map(t=>({title:t[0],subtitle:name+" — من المسجد الأموي بدمشق",url:umayyadUrl(t)}));
+    box.innerHTML=`<div class="group-head static"><span class="group-ico">♜</span><span class="group-name">${name}</span><span class="group-sub">${items.length} تلاوة</span></div><div class="group-body"></div>`;
+    const body=box.querySelector(".group-body");
+    items.forEach((t,idx)=>{
+      const row=document.createElement("div");row.className="row-item";
+      row.innerHTML=`<div class="row-left"><div class="row-num">${idx+1}</div><div><div class="row-title">${t[0]}</div><div class="row-sub">${name}</div></div></div><div class="row-play">▶</div>`;
+      row.onclick=()=>playQueue(queue,idx);
+      body.appendChild(row);
+    });
+    wrap.appendChild(box);
+  });
+}
+</script>
+<script src="js/quran-data.js"></script>
+<script src="js/layout.js"></script>
+</body>
+</html>
