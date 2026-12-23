@@ -55,10 +55,6 @@ function injectFixes(){
   #queue-menu small{display:block;color:#d3e2d9;margin-top:2px}
   .p-controls button.on{color:#e8c96a!important;text-decoration:underline;text-underline-offset:4px}
   @media(min-width:761px){
-    #topnav{gap:10px}
-    .nav-links a{padding:6px 7px;font-size:.79rem;gap:3px}
-    .search-box{width:132px}
-    .brand h1{font-size:1.22rem}
     .mushaf-toolbar{justify-content:flex-start!important;font-size:.76rem}
     .mushaf-toolbar button,.mushaf-toolbar select,.mushaf-toolbar input{padding:3px 8px;font-size:.76rem}
   }
