@@ -76,117 +76,127 @@ const IBTIHALAT_LIBRARY = [
 <script>
 function renderPage(){
   const c = document.getElementById("page-content");
+  const umayyadCount = Object.values(UMAYYAD).reduce((a,v)=>a+v.length,0);
   c.innerHTML = `
-    <section class="hero memorial-hero hero-arch">
-      <div class="hero-arch-text">
-        <div class="memorial-kicker">— موقع إسلامي —</div>
-        <h2>زادُك اليومي<br><span>من القرآن والسنة</span></h2>
-        <p class="hero-verse">﴿إِنَّ هَٰذَا الْقُرْآنَ يَهْدِي لِلَّتِي هِيَ أَقْوَمُ﴾</p>
-        <p class="hero-verse-ref">سورة الإسراء : 9</p>
-        <div class="hero-actions"><a class="hero-btn primary" href="mushaf.html">ابدأ القراءة الآن ←</a><a class="hero-btn" href="tilawat.html">▶ استمع إلى تلاوة</a></div>
-        <div class="hero-feats"><span>♡ نورٌ لقلبك في كل يوم</span><span>▦ ورد يومي بمتابعة سهلة</span><span>▤ محتوى موثوق من القرآن والسنة</span></div>
-      </div>
-      <div class="hero-arch-img" role="img" aria-label="مصحف مفتوح أمام مسجد"></div>
-    </section>
-
-    <section class="daily-wird panel" aria-labelledby="daily-wird-title">
-      <div class="daily-wird-copy">
-        <span class="daily-eyebrow">زادك اليومي</span>
-        <h2 id="daily-wird-title">آية تضيء يومك</h2>
-        <p id="daily-verse" class="daily-verse">ألا بذكر الله تطمئن القلوب</p>
-        <span id="daily-verse-ref" class="daily-verse-ref">سورة الرعد – ٢٨</span>
-      </div>
-      <div class="daily-wird-action">
-        <button id="daily-audio-btn" class="daily-audio-btn" type="button">▶ استمع للآية</button>
-        <small id="daily-audio-note">اضغط للاستماع، ويمكن تفعيل التذكّر للزيارة القادمة</small>
-      </div>
-    </section>
-
-    <section class="sections-head"><h2>أقسام الموقع</h2><p>تصفح أقسامنا واختر ما ينفع قلبك</p></section><nav class="quick-access sections-grid"><a href="quran.html"><span class="qa-ico">☾</span><span>القرآن الكريم</span><small>مصحف كامل — 114 سورة</small></a><a href="tilawat.html"><span class="qa-ico">◉</span><span>التلاوات النادرة</span><small>استمع لأعذب التلاوات الخاشعة</small></a><a href="ibtihalat.html"><span class="qa-ico">♫</span><span>الابتهالات</span><small>ابتهالات وأدعية تلامس الروح</small></a><a href="azkar.html"><span class="qa-ico">◎</span><span>الأذكار</span><small>أذكار الصباح والمساء</small></a><a href="khawatir.html"><span class="qa-ico">✎</span><span>خواطر الشعراوي</span><small>دروس وتفسيرات ميسرة</small></a><a href="external.html"><span class="qa-ico">۞</span><span>الحفلات الخارجية</span><small>تلاوات من كبرى الحفلات</small></a></nav>
-
-    <div class="dashboard-grid">
-      <aside class="dash-col">
-        <div class="panel home-radio-panel">
-          <div class="radio-panel-head"><span class="live-dot"></span><h3>إذاعة القرآن الكريم من القاهرة</h3><span class="live-label">مباشر</span></div>
-          <p class="radio-panel-sub">استمع إلى البث الإذاعي للقرآن الكريم</p>
-          <div class="radio-panel-controls"><button id="radio-play" aria-label="تشغيل الإذاعة">▶</button><span class="radio-wave">▂▃▅▃▆▂▅▃▂▆</span><span>♫</span></div>
-        </div>
-        <div class="panel">
-          <h3>أذكار اليوم</h3>
-          <div class="azkar-mini" style="margin-top:12px">
-            <div class="azkar-cat" id="azkar-cat">أذكار الصباح</div>
-            <p class="azkar-text" id="azkar-text">جارٍ التحميل...</p>
-            <div class="azkar-source" id="azkar-source"></div>
-            <div class="azkar-nav">
-              <button id="azkar-next">›</button>
-              <span class="count" id="azkar-count">1/10</span>
-              <button id="azkar-prev">‹</button>
-            </div>
+  <div class="home-grid">
+    <div class="home-main">
+      <section class="hero-sadaqa">
+        <div class="hero-sadaqa-text">
+          <div class="hero-kicker">صدقة جارية</div>
+          <h2>عبد الحميد إبراهيم الغايش</h2>
+          <p>اللهم اجعل هذا العمل نورًا له في قبره ورفعةً في درجاته، واجعلنا وإياه من أهل الفردوس الأعلى — صدقة جارية لوالدي أولًا، ثم لكل من نشرها وانتفع بها</p>
+          <div class="hero-actions">
+            <button class="hero-btn gold" id="dua-btn" type="button">♡ الدعاء للوالد</button>
+            <a class="hero-btn ghost" href="mushaf.html">ابدأ القراءة الآن</a>
           </div>
-          <button class="show-all-btn" onclick="location.href='azkar.html'">عرض كل الأذكار</button>
-        </div>
-
-        <div class="sadaqa-panel">
-          <div class="sadaqa-ico">♡</div>
-          <div>
-            <h3>صدقة جارية</h3>
-            <p class="sadaqa-dedication" id="sadaqa-name">هذا العمل صدقة جارية على روح الحاج عبد الحميد إبراهيم الغايش</p>
-            <button class="sadaqa-btn" id="dua-btn">ادعُ له الآن</button>
-          </div>
-        </div>
-      </aside>
-
-      <section class="dash-col">
-        <div class="panel-block">
-          <div class="panel-block-head">
-            <a href="external.html" class="see-all">عرض الكل</a>
-            <h3>حفلات خارجية</h3>
-          </div>
-          <a class="media-card" href="external.html" style="background-image:url('https://commons.wikimedia.org/wiki/Special:FilePath/Great%20Mosque%20of%20Mecca%20at%20night.jpg')">
-            <span class="media-caption">حفل الشيخ عبدالباسط عبدالصمد - ليبيا 1984</span>
-          </a>
-        </div>
-        <div class="panel-block">
-          <div class="panel-block-head">
-            <a href="khawatir.html" class="see-all">عرض الكل</a>
-            <h3>خواطر الشعراوي</h3>
-          </div>
-          <a class="media-card" href="khawatir.html"><div class="mc-eyebrow">تفسير القرآن الكريم</div><div class="mc-title">خواطر الشعراوي</div><div class="mc-sub">استمع لخواطر الشيخ محمد متولي الشعراوي سورة سورة</div></a>
         </div>
       </section>
 
-      <section class="dash-col">
+      <h2 class="section-title">المكتبة الرئيسية</h2>
+      <nav class="library-cards">
+        <a class="lib-img-card" href="khawatir.html">
+          <span class="lib-thumb" style="background:linear-gradient(150deg,#0E5A3E,#04231A 72%)"><span class="lib-ico">✎</span></span>
+          <strong>خواطر الشعراوي</strong><small>خواطر إيمانية رائعة للشيخ الشعراوي</small>
+        </a>
+        <a class="lib-img-card" href="ibtihalat.html">
+          <span class="lib-thumb" style="background:linear-gradient(150deg,#125C46,#06382B 72%)"><span class="lib-ico">★</span></span>
+          <strong>الابتهالات والتواشيح</strong><small>ابتهالات والمدائح النبوية — أصوات عذبة</small>
+        </a>
+        <a class="lib-img-card" href="external.html">
+          <span class="lib-thumb" style="background:linear-gradient(150deg,#0A4636,#03211A 72%)"><span class="lib-ico">♫</span></span>
+          <strong>حفلات خارجية</strong><small>تسجيلات صوتية نادرة للشيوخ الكبار</small>
+        </a>
+        <a class="lib-img-card" href="quran.html">
+          <span class="lib-thumb" style="background:linear-gradient(150deg,#14684C,#04231A 72%)"><span class="lib-ico">☾</span></span>
+          <strong>القرآن والتلاوات</strong><small>استمع لتلاوات القرآن الكريم — 114 سورة</small>
+        </a>
+      </nav>
+
+      <div class="rare-umayyad-row">
+        <a class="feature-card" href="rare.html">
+          <span class="feature-ico">۞</span>
+          <span><strong>تلاوات نادرة</strong><small>حفلات وتسجيلات خارجية لكبار القراء القدامى: المنشاوي وعبد الباسط والليثي والبنا ومصطفى إسماعيل والنقشبندي وسيد متولي</small></span>
+          <span class="feature-go">استمع الآن ←</span>
+        </a>
+        <a class="feature-card" href="umayyad.html">
+          <span class="feature-ico">♜</span>
+          <span><strong>تلاوات المسجد الأموي</strong><small>${umayyadCount} تلاوة موثقة من رحاب الجامع الأموي بدمشق بأصوات العظماء</small></span>
+          <span class="feature-go">استمع الآن ←</span>
+        </a>
+      </div>
+
+      <h2 class="section-title">آخر التلاوات المضافة</h2>
+      <div class="latest-row" id="latest-row"></div>
+
+      <section class="daily-wird panel" aria-labelledby="daily-wird-title">
+        <div class="daily-wird-copy">
+          <span class="daily-eyebrow">زادك اليومي</span>
+          <h2 id="daily-wird-title">آية تضيء يومك</h2>
+          <p id="daily-verse" class="daily-verse">ألا بذكر الله تطمئن القلوب</p>
+          <span id="daily-verse-ref" class="daily-verse-ref">سورة الرعد – ٢٨</span>
+        </div>
+        <div class="daily-wird-action">
+          <button id="daily-audio-btn" class="daily-audio-btn" type="button">▶ استمع للآية</button>
+          <small id="daily-audio-note"></small>
+        </div>
+      </section>
+
+      <div class="home-cols">
         <div class="panel-block">
-          <div class="panel-block-head">
-            <a href="tilawat.html" class="see-all">عرض الكل</a>
-            <h3>التلاوات النادرة</h3>
-          </div>
+          <div class="panel-block-head"><a href="rare.html" class="see-all">عرض الكل</a><h3>من التلاوات النادرة — محمد الليثي</h3></div>
           <div class="reciter-grid" id="rare-recitations"></div>
         </div>
         <div class="panel-block">
-          <div class="panel-block-head">
-            <a href="ibtihalat.html" class="see-all">عرض الكل</a>
-            <h3>الابتهالات</h3>
-          </div>
+          <div class="panel-block-head"><a href="ibtihalat.html" class="see-all">عرض الكل</a><h3>الابتهالات</h3></div>
           <div class="reciter-grid" id="ibtihalat-grid"></div>
         </div>
-      </section>
-
-      <aside class="dash-col">
-        <div class="panel" id="prayer-panel">
-          <h3>مواقيت الصلاة</h3>
-          <div class="sub" id="prayer-location">جارٍ تحديد الموقع...</div>
-          <div class="prayer-list" id="prayer-list">
-            <div class="empty-msg">جارٍ تحميل المواقيت...</div>
-          </div>
-          <button class="show-all-btn" onclick="location.href='adhan.html'">عرض جميع المواقيت</button>
-        </div>
-      </aside>
+      </div>
     </div>
-  `;
 
-  document.getElementById("dua-btn").onclick = ()=>showToast("اللهم اغفر له وارحمه واجعل هذا العمل نورًا له في قبره ");
-  // آية يومية تتغير تلقائيًا بحسب تاريخ اليوم.
+    <aside class="home-side">
+      <div class="panel prayer-card" id="prayer-panel">
+        <h3>مواقيت الصلاة - <span id="prayer-location">الدوحة</span></h3>
+        <div class="prayer-date" id="prayer-date"></div>
+        <div class="prayer-list" id="prayer-list"><div class="empty-msg">جارٍ تحميل المواقيت...</div></div>
+        <div class="countdown-box">
+          <span id="countdown-label">الوقت المتبقي للصلاة القادمة</span>
+          <strong id="countdown-val">--:--:--</strong>
+          <span class="next-prayer">الصلاة القادمة: <b id="next-prayer-name">—</b></span>
+        </div>
+        <button class="show-all-btn" onclick="location.href='adhan.html'">عرض جميع المواقيت</button>
+      </div>
+
+      <div class="panel home-radio-panel">
+        <div class="radio-panel-head"><h3>إذاعة القرآن الكريم - القاهرة</h3><span class="live-label"><span class="live-dot"></span>مباشر</span></div>
+        <p class="radio-panel-sub">استمع إلى البث المباشر لإذاعة القرآن الكريم من القاهرة</p>
+        <div class="radio-panel-controls"><button id="radio-play" aria-label="تشغيل الإذاعة">▶</button><span class="radio-wave">▂▃▅▃▆▂▅▃▂▆▅▃▆▂▅</span></div>
+      </div>
+
+      <div class="panel adhan-card">
+        <h3>الأذان</h3>
+        <p>استمع لأجمل أصوات المؤذنين الكبار، ومواقيت الصلاة لمدينتك</p>
+        <button class="sadaqa-btn" onclick="location.href='adhan.html#muezzins'">استمع للأذان</button>
+      </div>
+
+      <div class="panel">
+        <h3>أذكار اليوم</h3>
+        <div class="azkar-mini" style="margin-top:12px">
+          <div class="azkar-cat" id="azkar-cat">أذكار الصباح</div>
+          <p class="azkar-text" id="azkar-text">جارٍ التحميل...</p>
+          <div class="azkar-source" id="azkar-source"></div>
+          <div class="azkar-nav">
+            <button id="azkar-next">›</button>
+            <span class="count" id="azkar-count">1/10</span>
+            <button id="azkar-prev">‹</button>
+          </div>
+        </div>
+        <button class="show-all-btn" onclick="location.href='azkar.html'">عرض كل الأذكار</button>
+      </div>
+    </aside>
+  </div>`;
+
+  document.getElementById("dua-btn").onclick = ()=>showToast("اللهم اغفر له وارحمه واجعل هذا العمل نورًا له في قبره ورفعة في درجاته");
+
   const dailyVerses = [
     {text:"ألا بذكر الله تطمئن القلوب",ref:"سورة الرعد – ٢٨"},
     {text:"فإن مع العسر يسرا، إن مع العسر يسرا",ref:"سورة الشرح – ٥-٦"},
@@ -202,11 +212,27 @@ function renderPage(){
   if(verseNode) verseNode.textContent=todayVerse.text;
   if(verseRef) verseRef.textContent=todayVerse.ref;
 
+  // آخر التلاوات: مختارات حقيقية تعمل داخل الموقع
+  const latest = [
+    {title:"سورة يس", reciter:"محمد صديق المنشاوي (مجود)", url:surahAudioUrl("minsh_mojawwad",36)},
+    {title:"سورة الملك", reciter:"مصطفى إسماعيل", url:surahAudioUrl("mustafa",67)},
+    {title:"سورة الرحمن", reciter:"محمود خليل الحصري (مجود)", url:surahAudioUrl("husr_mojawwad",55)},
+    {title:"سورة الكهف", reciter:"عبد الباسط عبد الصمد", url:surahAudioUrl("jhn",18)},
+    {title:"سورة يوسف (30-83)", reciter:"محمد الليثي — تسجيل نادر", url:LAITHI_BASE+LAITHI_TRACKS[0].file}
+  ];
+  const latestWrap=document.getElementById("latest-row");
+  latest.forEach((t,idx)=>{
+    const el=document.createElement("div");
+    el.className="latest-card";
+    el.innerHTML=`<span class="latest-thumb">۞<span class="play-dot">▶</span></span>
+      <span class="latest-meta"><strong>${t.title}</strong><small>${t.reciter}</small></span>`;
+    el.onclick=()=>playQueue(latest.map(x=>({title:x.title,subtitle:x.reciter,url:x.url})),idx);
+    latestWrap.appendChild(el);
+  });
 
-  // تسجيلات نادرة محددة من أرشيف الشيخ محمد الليثي؛ لا نسمّي التلاوات العامة نادرة.
   const rareWrap = document.getElementById("rare-recitations");
   const rareQueue = LAITHI_TRACKS.map(t=>({
-    title:t.title, subtitle:"الشيخ محمد الليثي — أرشيف Internet Archive",
+    title:t.title, subtitle:"الشيخ محمد الليثي — تسجيل نادر",
     url:LAITHI_BASE + t.file
   }));
   rareQueue.slice(0,5).forEach((track,idx)=>{
@@ -218,7 +244,6 @@ function renderPage(){
     rareWrap.appendChild(el);
   });
 
-  // الابتهالات (مكتبة حقيقية - أول مقطع من كل مبتهل)
   const ibtWrap = document.getElementById("ibtihalat-grid");
   IBTIHALAT_LIBRARY.forEach(group=>{
     const track = group.tracks[0];
@@ -234,7 +259,6 @@ function renderPage(){
     ibtWrap.appendChild(el);
   });
 
-  // أذكار اليوم (widget)
   const azkarList = (typeof AZKAR_CATEGORIES !== "undefined") ? AZKAR_CATEGORIES["أذكار الصباح"] : [];
   let azkarIndex = 0;
   function renderAzkar(){

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تلاوات نادرة | زاد الآخرة</title>
+<meta name="description" content="تلاوات نادرة وحفلات خارجية مجودة لكبار القراء القدامى: المنشاوي وعبد الباسط والليثي والبنا ومصطفى إسماعيل والنقشبندي وسيد متولي، تعمل داخل موقع زاد الآخرة.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://saidelghysh.github.io/Elghysh/rare.html">
+<link rel="alternate" hreflang="ar" href="https://saidelghysh.github.io/Elghysh/rare.html">
+<link rel="alternate" hreflang="x-default" href="https://saidelghysh.github.io/Elghysh/rare.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="زاد الآخرة">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:title" content="تلاوات نادرة | زاد الآخرة">
+<meta property="og:description" content="تلاوات نادرة وحفلات خارجية مجودة لكبار القراء القدامى: المنشاوي وعبد الباسط والليثي والبنا ومصطفى إسماعيل والنقشبندي وسيد متولي، تعمل داخل موقع زاد الآخرة.">
+<meta property="og:url" content="https://saidelghysh.github.io/Elghysh/rare.html">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="تلاوات نادرة | زاد الآخرة">
+<meta name="twitter:description" content="تلاوات نادرة وحفلات خارجية مجودة لكبار القراء القدامى: المنشاوي وعبد الباسط والليثي والبنا ومصطفى إسماعيل والنقشبندي وسيد متولي، تعمل داخل موقع زاد الآخرة.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "تلاوات نادرة | زاد الآخرة", "description": "تلاوات نادرة وحفلات خارجية مجودة لكبار القراء القدامى: المنشاوي وعبد الباسط والليثي والبنا ومصطفى إسماعيل والنقشبندي وسيد متولي، تعمل داخل موقع زاد الآخرة.", "url": "https://saidelghysh.github.io/Elghysh/rare.html", "inLanguage": "ar"}</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🕌</text></svg>">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<script>
+function renderPage(){
+  const c=document.getElementById("page-content");
+  c.innerHTML=`
+    <div class="page-heading">
+      <h1>تلاوات نادرة</h1>
+      <p>حفلات وتسجيلات خارجية مجودة لكبار القراء القدامى — نفس مكتبة تطبيق زاد الآخرة، وكلها تعمل داخل الموقع</p>
+    </div>
+    <div class="filter-bar"><input type="text" id="rare-search" placeholder="ابحث عن قارئ أو سورة..."></div>
+    <div id="rare-groups"></div>
+    <p class="source-note">المصدر: مجموعات التسجيلات المجودة الخارجية على أرشيف الإنترنت (archive.org)، وهي نفس مصادر التطبيق.</p>`;
+  const wrap=document.getElementById("rare-groups");
+  const cache={};
+  function cleanTitle(f){
+    let t=(f.title||"").trim().replace(/^\d+\s*-\s*/,"");
+    if(!t) t=f.name.replace(/\.(mp3|ogg|m4a)$/i,"");
+    return t;
+  }
+  RARE_COLLECTIONS.forEach(([name,id],gi)=>{
+    const box=document.createElement("section");
+    box.className="reciter-group"; box.dataset.name=name;
+    box.innerHTML=`<button class="group-head" type="button"><span class="group-ico">۞</span><span class="group-name">${name}</span><span class="group-sub">حفلات وتسجيلات نادرة</span><span class="group-arrow">▾</span></button><div class="group-body" hidden><div class="empty-msg">جارٍ تحميل التسجيلات...</div></div>`;
+    wrap.appendChild(box);
+    const headBtn=box.querySelector(".group-head"), body=box.querySelector(".group-body");
+    headBtn.onclick=async()=>{
+      body.hidden=!body.hidden;
+      box.classList.toggle("open",!body.hidden);
+      if(body.hidden||cache[id])return;
+      cache[id]=true;
+      try{
+        const r=await fetch("https://archive.org/metadata/"+id);
+        const d=await r.json();
+        const files=(d.files||[]).filter(f=>/\.(mp3|ogg|m4a)$/i.test(f.name));
+        const queue=files.map(f=>({title:cleanTitle(f),subtitle:name+" — تسجيل نادر",url:"https://archive.org/download/"+id+"/"+encodeURIComponent(f.name)}));
+        body.innerHTML="";
+        const count=document.createElement("div");count.className="group-count";count.textContent=files.length+" تسجيلًا";
+        body.appendChild(count);
+        files.forEach((f,idx)=>{
+          const row=document.createElement("div");row.className="row-item";row.dataset.title=cleanTitle(f);
+          row.innerHTML=`<div class="row-left"><div class="row-num">${idx+1}</div><div><div class="row-title">${cleanTitle(f)}</div><div class="row-sub">${name}${f.length?" · "+f.length:""}</div></div></div><div class="row-play">▶</div>`;
+          row.onclick=()=>playQueue(queue,idx);
+          body.appendChild(row);
+        });
+        applySearch();
+      }catch(e){
+        body.innerHTML=`<div class="empty-msg">تعذّر تحميل التسجيلات الآن، تحقق من الاتصال وحاول مرة أخرى</div>`;
+        cache[id]=false;
+      }
+    };
+  });
+  function applySearch(){
+    const q=document.getElementById("rare-search").value.trim();
+    document.querySelectorAll(".reciter-group").forEach(g=>{
+      let any=!q||g.dataset.name.includes(q);
+      g.querySelectorAll(".row-item").forEach(r=>{
+        const hit=!q||r.dataset.title.includes(q)||g.dataset.name.includes(q);
+        r.style.display=hit?"":"none"; if(hit)any=true;
+      });
+      g.style.display=any?"":"none";
+    });
+  }
+  document.getElementById("rare-search").oninput=applySearch;
+}
+</script>
+<script src="js/quran-data.js"></script>
+<script src="js/layout.js"></script>
+</body>
+</html>
