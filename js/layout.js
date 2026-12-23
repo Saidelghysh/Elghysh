@@ -85,6 +85,11 @@ function buildShell(){
       <a class="top-icon-btn" href="adhan.html" aria-label="مواقيت الصلاة">☾</a>
       <button class="top-icon-btn" id="share-site" aria-label="مشاركة الموقع">↗</button>
     </div>
+    <div class="zad-clock" role="timer" aria-label="الساعة والتاريخ الآن">
+      <span class="zad-clock-ring" aria-hidden="true"><svg viewBox="0 0 44 44"><circle class="zc-track" cx="22" cy="22" r="19"/><circle class="zc-prog" id="zc-prog" cx="22" cy="22" r="19"/></svg><span class="zc-moon">☾</span></span>
+      <span class="zad-clock-main"><span class="zad-clock-time" id="zc-time" dir="ltr">--:--:--</span><span class="zad-clock-city" id="zc-city"></span></span>
+      <span class="zad-clock-dates"><span id="zc-hijri"></span><span id="zc-greg"></span></span>
+    </div>
     <div class="search-box"><span aria-hidden="true">⌕</span><input id="global-search" type="search" placeholder="ابحث في زاد الآخرة..." aria-label="ابحث في زاد الآخرة" autocomplete="off"><div id="search-results" hidden></div></div>
   </div>
   <main id="main-col"><div id="page-content"></div></main>
@@ -113,7 +118,29 @@ function buildShell(){
     </div>
   </div>`;
  document.body.prepend(shell);
- wireShare();wireSearch();syncPlayButtons();
+ wireShare();wireSearch();startZadClock();syncPlayButtons();
+}
+
+let zadClockTimer=null;
+function startZadClock(){
+ const timeEl=el("zc-time");if(!timeEl)return;
+ const tz=(Intl.DateTimeFormat().resolvedOptions().timeZone)||"";
+ const cityMap={"Asia/Qatar":"الدوحة","Africa/Cairo":"القاهرة","Asia/Riyadh":"الرياض","Asia/Dubai":"دبي","Asia/Kuwait":"الكويت","Asia/Baghdad":"بغداد","Asia/Amman":"عمّان","Asia/Beirut":"بيروت","Asia/Damascus":"دمشق","Europe/Istanbul":"إسطنبول"};
+ const city=cityMap[tz]||(tz.split("/").pop()||"").replace(/_/g," ");
+ if(el("zc-city"))el("zc-city").textContent=city?("بتوقيت "+city):"";
+ const gregFmt=new Intl.DateTimeFormat("ar-EG",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+ let hijriFmt=null;
+ try{hijriFmt=new Intl.DateTimeFormat("ar-SA-u-ca-islamic-umalqura",{day:"numeric",month:"long",year:"numeric"})}catch(e){}
+ const CIRC=2*Math.PI*19;
+ function tick(){
+  const now=new Date();
+  timeEl.textContent=[now.getHours(),now.getMinutes(),now.getSeconds()].map(x=>String(x).padStart(2,"0")).join(":");
+  const prog=el("zc-prog");
+  if(prog){prog.style.strokeDasharray=String(CIRC);prog.style.strokeDashoffset=String(CIRC*(1-(now.getSeconds()+now.getMilliseconds()/1000)/60))}
+  if(el("zc-greg"))el("zc-greg").textContent=gregFmt.format(now)+" م";
+  if(el("zc-hijri")&&hijriFmt)el("zc-hijri").textContent=hijriFmt.format(now).replace(/هـ?$/,"")+" هـ";
+ }
+ tick();clearInterval(zadClockTimer);zadClockTimer=setInterval(tick,250);
 }
 
 function wireShare(){

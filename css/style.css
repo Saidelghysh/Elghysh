@@ -1394,3 +1394,30 @@ body #player-bar .p-right .p-btn{color:#C8DCD0}
   body #player-bar #p-play{width:48px;height:48px}
   body #player-bar .p-now-badge{display:none!important}
 }
+
+/* ===== Zad clock + date widget (app style) ===== */
+.zad-clock{display:flex;align-items:center;gap:12px;padding:7px 18px 7px 14px;border-radius:999px;
+  background:linear-gradient(180deg,rgba(12,74,55,.72),rgba(3,28,19,.88));
+  border:1px solid rgba(232,201,106,.45);backdrop-filter:blur(10px);
+  box-shadow:inset 0 1px 0 rgba(255,246,220,.16),0 10px 26px rgba(0,0,0,.30),0 6px 20px rgba(232,201,106,.10);
+  color:#f7f1df;flex:0 1 auto;min-width:0}
+.zad-clock-ring{position:relative;width:44px;height:44px;flex:0 0 44px}
+.zad-clock-ring svg{width:44px;height:44px;transform:rotate(-90deg)}
+.zad-clock-ring circle{fill:none;stroke-width:3}
+.zc-track{stroke:rgba(232,201,106,.18)}
+.zc-prog{stroke:#e8c96a;stroke-linecap:round;filter:drop-shadow(0 0 4px rgba(232,201,106,.65))}
+.zc-moon{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#f3d98b;font-size:1.05rem}
+.zad-clock-main{display:flex;flex-direction:column;line-height:1.15}
+.zad-clock-time{font-family:Amiri,serif;font-weight:700;font-size:1.45rem;color:#f3d98b;letter-spacing:.06em;font-variant-numeric:tabular-nums;text-shadow:0 2px 12px rgba(232,201,106,.35)}
+.zad-clock-city{font-size:.72rem;font-weight:700;color:#c8dcd0}
+.zad-clock-dates{display:flex;flex-direction:column;gap:1px;line-height:1.3;border-inline-start:1px solid rgba(232,201,106,.28);padding-inline-start:12px;white-space:nowrap}
+.zad-clock-dates span:first-child{font-family:Amiri,serif;font-weight:700;font-size:.92rem;color:#fff3c4}
+.zad-clock-dates span:last-child{font-size:.76rem;color:#c8dcd0}
+@media(max-width:1180px){.zad-clock-dates{display:none}}
+@media(max-width:760px){
+  .zad-clock{gap:8px;padding:5px 12px}
+  .zad-clock-ring{width:34px;height:34px;flex-basis:34px}
+  .zad-clock-ring svg{width:34px;height:34px}
+  .zad-clock-time{font-size:1.12rem}
+  .zad-clock-city{display:none}
+}
