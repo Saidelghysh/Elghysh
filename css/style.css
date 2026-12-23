@@ -1421,3 +1421,26 @@ body #player-bar .p-right .p-btn{color:#C8DCD0}
   .zad-clock-time{font-size:1.12rem}
   .zad-clock-city{display:none}
 }
+
+/* ===== Hero analogue clock beside father's name (app style) ===== */
+.hero-sadaqa{flex-direction:row;gap:34px;padding:26px 42px}
+.hero-sadaqa-text{flex:1 1 auto;min-width:0}
+.hero-clock{flex:0 0 168px;width:168px;height:168px;border-radius:50%;
+  box-shadow:0 18px 44px rgba(0,0,0,.5),0 0 0 6px rgba(232,201,106,.14),0 0 34px rgba(232,201,106,.28)}
+.hero-clock svg{width:100%;height:100%;display:block}
+.hc-num{font-family:Amiri,serif;font-size:15px;font-weight:700;fill:#f3d98b;text-anchor:middle;dominant-baseline:central}
+.hc-tick{stroke:rgba(243,217,139,.4);stroke-width:1}
+.hc-tick-h{stroke:#e8c96a;stroke-width:2.4}
+.hc-brand{font-family:Amiri,serif;font-size:12.5px;font-weight:700;fill:rgba(255,243,196,.85);text-anchor:middle}
+.hc-hand-h{fill:#f3d98b;filter:drop-shadow(0 2px 3px rgba(0,0,0,.5))}
+.hc-hand-m{fill:#fff3c4;filter:drop-shadow(0 2px 3px rgba(0,0,0,.5))}
+.hc-hand-s{stroke:#e8c96a;stroke-width:1.6;stroke-linecap:round}
+.hc-tail{fill:#e8c96a}
+@media(max-width:900px){
+  .hero-sadaqa{gap:20px;padding:22px 26px}
+  .hero-clock{flex-basis:132px;width:132px;height:132px}
+}
+@media(max-width:640px){
+  .hero-sadaqa{flex-direction:column;gap:8px;padding:20px 18px 26px}
+  .hero-clock{flex-basis:118px;width:118px;height:118px;order:-1}
+}

@@ -139,6 +139,9 @@ function startZadClock(){
   if(prog){prog.style.strokeDasharray=String(CIRC);prog.style.strokeDashoffset=String(CIRC*(1-(now.getSeconds()+now.getMilliseconds()/1000)/60))}
   if(el("zc-greg"))el("zc-greg").textContent=gregFmt.format(now)+" م";
   if(el("zc-hijri")&&hijriFmt)el("zc-hijri").textContent=hijriFmt.format(now).replace(/هـ?$/,"")+" هـ";
+  const hs=now.getSeconds()+now.getMilliseconds()/1000, hm=now.getMinutes()+hs/60, hh=(now.getHours()%12)+hm/60;
+  const setHand=(id,deg)=>{const n=el(id);if(n)n.setAttribute("transform",`rotate(${deg} 100 100)`)};
+  setHand("hc-hour",hh*30);setHand("hc-min",hm*6);setHand("hc-sec",hs*6);
  }
  tick();clearInterval(zadClockTimer);zadClockTimer=setInterval(tick,250);
 }
