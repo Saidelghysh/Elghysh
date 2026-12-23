@@ -85,6 +85,16 @@ function buildShell(){
       <a class="top-icon-btn" href="adhan.html" aria-label="مواقيت الصلاة">☾</a>
       <button class="top-icon-btn" id="share-site" aria-label="مشاركة الموقع">↗</button>
     </div>
+    <div class="zad-clock" role="timer" aria-label="الساعة والتاريخ الآن">
+      <span class="zad-clock-ring" aria-hidden="true"><svg viewBox="0 0 44 44"><circle class="zc-track" cx="22" cy="22" r="19"/><circle class="zc-prog" id="zc-prog" cx="22" cy="22" r="19"/></svg><span class="zc-moon">☾</span></span>
+      <span class="zad-clock-main"><span class="zad-clock-time" id="zc-time" dir="ltr">--:--:--</span><span class="zad-clock-city" id="zc-city"></span></span>
+      <span class="zad-clock-dates"><span id="zc-hijri"></span><span id="zc-greg"></span></span>
+    </div>
+    <button type="button" class="zad-weather" id="zad-weather" aria-label="الأرصاد الآن — اضغط لتفعيل موقعك" title="الأرصاد الآن">
+      <span class="zw-icon" id="zw-icon" aria-hidden="true"></span>
+      <span class="zw-main"><span class="zw-temp" id="zw-temp" dir="ltr">--°</span><span class="zw-city" id="zw-city">الأرصاد</span></span>
+      <span class="zw-details"><span id="zw-cond">جارٍ التحميل…</span><span id="zw-meta"></span></span>
+    </button>
     <div class="search-box"><span aria-hidden="true">⌕</span><input id="global-search" type="search" placeholder="ابحث في زاد الآخرة..." aria-label="ابحث في زاد الآخرة" autocomplete="off"><div id="search-results" hidden></div></div>
   </div>
   <main id="main-col"><div id="page-content"></div></main>
@@ -113,7 +123,29 @@ function buildShell(){
     </div>
   </div>`;
  document.body.prepend(shell);
- wireShare();wireSearch();syncPlayButtons();
+ wireShare();wireSearch();startZadClock();syncPlayButtons();
+}
+
+let zadClockTimer=null;
+function startZadClock(){
+ const timeEl=el("zc-time");if(!timeEl)return;
+ setClockCity(zadLoc&&zadLoc.source!=="default"?zadLoc.city:tzCity());
+ const gregFmt=new Intl.DateTimeFormat("ar-EG",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+ let hijriFmt=null;
+ try{hijriFmt=new Intl.DateTimeFormat("ar-SA-u-ca-islamic-umalqura",{day:"numeric",month:"long",year:"numeric"})}catch(e){}
+ const CIRC=2*Math.PI*19;
+ function tick(){
+  const now=new Date();
+  timeEl.textContent=[now.getHours(),now.getMinutes(),now.getSeconds()].map(x=>String(x).padStart(2,"0")).join(":");
+  const prog=el("zc-prog");
+  if(prog){prog.style.strokeDasharray=String(CIRC);prog.style.strokeDashoffset=String(CIRC*(1-(now.getSeconds()+now.getMilliseconds()/1000)/60))}
+  if(el("zc-greg"))el("zc-greg").textContent=gregFmt.format(now)+" م";
+  if(el("zc-hijri")&&hijriFmt)el("zc-hijri").textContent=hijriFmt.format(now).replace(/هـ?$/,"")+" هـ";
+  const hs=now.getSeconds()+now.getMilliseconds()/1000, hm=now.getMinutes()+hs/60, hh=(now.getHours()%12)+hm/60;
+  const setHand=(id,deg)=>{const n=el(id);if(n)n.setAttribute("transform",`rotate(${deg} 100 100)`)};
+  setHand("hc-hour",hh*30);setHand("hc-min",hm*6);setHand("hc-sec",hs*6);
+ }
+ tick();clearInterval(zadClockTimer);zadClockTimer=setInterval(tick,250);
 }
 
 function wireShare(){
@@ -273,38 +305,134 @@ function wirePlayer(){
  }
 }
 
-function initPrayerTimes(){
- if(!el("prayer-list"))return;
- const saved=localStorage.getItem("zad_location");
- if(saved){
-  try{const loc=JSON.parse(saved);if(loc&&typeof loc.lat==="number"&&typeof loc.lng==="number"){loadPrayerTimes(loc.lat,loc.lng,loc.label||"موقع محفوظ");return}}catch(e){}
+/* ===== Location on first open + weather capsule =====
+   First visit: browser asks for location once. Granted -> clock city,
+   prayer times/countdown and weather use the real position. Denied ->
+   Doha defaults, choice remembered, «فعّل موقعي» stays available. */
+const DOHA_LOC={lat:25.2854,lng:51.5310,city:"الدوحة",source:"default"};
+let zadLoc={...DOHA_LOC},zadPrayerKey="";
+function tzCity(){
+ const tz=(Intl.DateTimeFormat().resolvedOptions().timeZone)||"";
+ const map={"Asia/Qatar":"الدوحة","Africa/Cairo":"القاهرة","Asia/Riyadh":"الرياض","Asia/Dubai":"دبي","Asia/Kuwait":"الكويت","Asia/Baghdad":"بغداد","Asia/Amman":"عمّان","Asia/Beirut":"بيروت","Asia/Damascus":"دمشق","Europe/Istanbul":"إسطنبول"};
+ return map[tz]||(tz.split("/").pop()||"").replace(/_/g," ");
+}
+function setClockCity(city){
+ if(el("zc-city"))el("zc-city").textContent=city?("بتوقيت "+city):"";
+}
+const WEATHER_ICONS={
+ sun:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="#f3d98b"/><g stroke="#e8c96a" stroke-width="1.8" stroke-linecap="round"><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M18.7 5.3l-1.8 1.8M7.1 16.9l-1.8 1.8"/></g></svg>',
+ cloud:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18.5h10.2a4 4 0 0 0 .6-7.95A5.6 5.6 0 0 0 7.2 8.6 4.4 4.4 0 0 0 7 18.5Z" fill="#d9e8dd" stroke="#e8c96a" stroke-width="1.2"/></svg>',
+ rain:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 15.5h10.2a4 4 0 0 0 .6-7.95A5.6 5.6 0 0 0 7.2 5.6 4.4 4.4 0 0 0 7 15.5Z" fill="#d9e8dd" stroke="#e8c96a" stroke-width="1.2"/><g stroke="#8fd0ff" stroke-width="1.9" stroke-linecap="round"><path d="M8.5 18l-1 2.6M12.5 18l-1 2.6M16.5 18l-1 2.6"/></g></svg>',
+ snow:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 15.5h10.2a4 4 0 0 0 .6-7.95A5.6 5.6 0 0 0 7.2 5.6 4.4 4.4 0 0 0 7 15.5Z" fill="#eef6f1" stroke="#e8c96a" stroke-width="1.2"/><g fill="#fff"><circle cx="8.5" cy="19" r="1.15"/><circle cx="12.5" cy="20.3" r="1.15"/><circle cx="16.5" cy="19" r="1.15"/></g></svg>',
+ storm:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 15.5h10.2a4 4 0 0 0 .6-7.95A5.6 5.6 0 0 0 7.2 5.6 4.4 4.4 0 0 0 7 15.5Z" fill="#cfded4" stroke="#e8c96a" stroke-width="1.2"/><path d="M13 15.8 10.4 20h2.2l-1.4 3 4.4-4.7h-2.3l1.5-2.5Z" fill="#f3d98b"/></svg>',
+ fog:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 14.5h10.2a4 4 0 0 0 .6-7.95A5.6 5.6 0 0 0 7.2 4.6 4.4 4.4 0 0 0 7 14.5Z" fill="#d9e8dd" stroke="#e8c96a" stroke-width="1.2"/><g stroke="#c8dcd0" stroke-width="1.9" stroke-linecap="round"><path d="M5 17.8h14M7.5 21h9"/></g></svg>'
+};
+function weatherInfo(code){
+ if(code===0)return["صافي","sun"];
+ if(code===1)return["صافي غالبًا","sun"];
+ if(code===2)return["غائم جزئيًا","cloud"];
+ if(code===3)return["غائم","cloud"];
+ if(code===45||code===48)return["ضباب","fog"];
+ if([51,53,55,56,57].includes(code))return["رذاذ","rain"];
+ if([61,63,65,66,67,80,81,82].includes(code))return["مطر","rain"];
+ if([71,73,75,77,85,86].includes(code))return["ثلج","snow"];
+ if([95,96,99].includes(code))return["عواصف رعدية","storm"];
+ return["الأرصاد","cloud"];
+}
+function loadWeather(lat,lng,city){
+ if(!el("zad-weather"))return;
+ if(el("zw-city"))el("zw-city").textContent=city||"الأرصاد";
+ fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lng}&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m&timezone=auto`)
+ .then(r=>{if(!r.ok)throw new Error("weather");return r.json()})
+ .then(d=>{
+  const c=d.current||{},[cond,icon]=weatherInfo(c.weather_code);
+  if(el("zw-icon"))el("zw-icon").innerHTML=WEATHER_ICONS[icon]||WEATHER_ICONS.cloud;
+  if(el("zw-temp"))el("zw-temp").textContent=(typeof c.temperature_2m==="number"?Math.round(c.temperature_2m):"--")+"°";
+  if(el("zw-cond"))el("zw-cond").textContent=cond;
+  const meta=[];
+  if(typeof c.relative_humidity_2m==="number")meta.push("رطوبة "+Math.round(c.relative_humidity_2m)+"٪");
+  if(typeof c.wind_speed_10m==="number")meta.push("رياح "+Math.round(c.wind_speed_10m)+" كم/س");
+  if(el("zw-meta"))el("zw-meta").textContent=meta.join(" · ");
+ }).catch(()=>{
+  if(el("zw-icon"))el("zw-icon").innerHTML=WEATHER_ICONS.cloud;
+  if(el("zw-cond"))el("zw-cond").textContent="الأرصاد غير متاحة";
+  if(el("zw-meta"))el("zw-meta").textContent="";
+ });
+}
+function applyLocation(lat,lng,city,source){
+ zadLoc={lat,lng,city:city||tzCity(),source};
+ setClockCity(zadLoc.city);
+ loadWeather(lat,lng,zadLoc.city);
+ const w=el("zad-weather");
+ if(w)w.title=source==="gps"?("أرصاد "+zadLoc.city):"فعّل موقعك لأرصاد ومواقيت مدينتك";
+ const b=el("enable-location-btn");if(b&&source!=="default")b.remove();
+ if(el("prayer-list")){
+  const key=lat.toFixed(3)+","+lng.toFixed(3);
+  if(key!==zadPrayerKey){zadPrayerKey=key;loadPrayerTimes(lat,lng,zadLoc.city)}
  }
- /* Default is Doha (as in the reference design). GPS is used only if
-    permission was already granted, or when the visitor taps the button. */
- loadPrayerTimes(25.2854,51.5310,"الدوحة");
- showLocationPrompt();
- if(navigator.geolocation&&navigator.permissions&&navigator.permissions.query){
-  navigator.permissions.query({name:"geolocation"}).then(st=>{
-   if(st.state==="granted"){
-    navigator.geolocation.getCurrentPosition(
-     pos=>{loadPrayerTimes(pos.coords.latitude,pos.coords.longitude,"موقعك الحالي (GPS)");const b=el("enable-location-btn");if(b)b.remove()},
-     ()=>{}
-    );
-   }
-  }).catch(()=>{});
+}
+function reverseCity(lat,lng){
+ return fetch(`https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${lat}&longitude=${lng}&localityLanguage=ar`)
+  .then(r=>r.ok?r.json():null)
+  .then(d=>d&&(d.city||d.locality||d.principalSubdivision)||"")
+  .catch(()=>"");
+}
+function requestLocation(manual){
+ if(!navigator.geolocation){if(manual)showToast("متصفحك لا يدعم تحديد الموقع");applyLocation(DOHA_LOC.lat,DOHA_LOC.lng,DOHA_LOC.city,"default");showLocationPrompt();return}
+ navigator.geolocation.getCurrentPosition(
+  pos=>{
+   const{latitude:lat,longitude:lng}=pos.coords;
+   localStorage.setItem("zad_geo_choice","granted");
+   reverseCity(lat,lng).then(city=>{
+    const label=city||tzCity()||"موقعك الحالي";
+    localStorage.setItem("zad_geo",JSON.stringify({lat,lng,city:label,ts:Date.now()}));
+    applyLocation(lat,lng,label,"gps");
+    if(manual)showToast("تم تفعيل موقعك: "+label);
+   });
+  },
+  ()=>{
+   localStorage.setItem("zad_geo_choice","denied");
+   applyLocation(DOHA_LOC.lat,DOHA_LOC.lng,DOHA_LOC.city,"default");
+   showLocationPrompt();
+   if(manual)showToast("لم تتم الموافقة — فعّل الموقع من المتصفح أو اختر مدينتك من الإعدادات");
+  },
+  {timeout:10000,maximumAge:600000}
+ );
+}
+function initLocation(){
+ const w=el("zad-weather");
+ if(w){
+  if(el("zw-icon"))el("zw-icon").innerHTML=WEATHER_ICONS.sun;
+  w.onclick=()=>{
+   if(zadLoc.source==="gps")loadWeather(zadLoc.lat,zadLoc.lng,zadLoc.city);
+   else requestLocation(true);
+  };
  }
+ /* City chosen manually in Settings wins; no prompt. */
+ try{
+  const saved=JSON.parse(localStorage.getItem("zad_location")||"null");
+  if(saved&&typeof saved.lat==="number"&&typeof saved.lng==="number"){
+   applyLocation(saved.lat,saved.lng,saved.label||"مدينتك","saved");return;
+  }
+ }catch(e){}
+ /* Cached GPS from an earlier visit (under a day old): use it, no prompt. */
+ try{
+  const geo=JSON.parse(localStorage.getItem("zad_geo")||"null");
+  if(geo&&typeof geo.lat==="number"&&Date.now()-(geo.ts||0)<86400000){
+   applyLocation(geo.lat,geo.lng,geo.city||tzCity(),"gps");return;
+  }
+ }catch(e){}
+ /* Doha defaults first so nothing waits on the permission answer. */
+ applyLocation(DOHA_LOC.lat,DOHA_LOC.lng,DOHA_LOC.city,"default");
+ if(localStorage.getItem("zad_geo_choice")==="denied"){showLocationPrompt();return}
+ /* First open: ask for location right away, once. */
+ requestLocation(false);
 }
 function showLocationPrompt(){
  const sub=el("prayer-location");if(!sub||el("enable-location-btn"))return;
  const btn=document.createElement("button");btn.id="enable-location-btn";btn.textContent="فعّل موقعي لمواقيت أدق";
  btn.style.cssText="display:block;width:100%;margin-top:8px;padding:8px;border-radius:8px;background:rgba(201,169,97,.18);border:1px solid #c9a961;color:#f3d98b;font-size:.82rem;font-weight:800;cursor:pointer";
- btn.onclick=()=>{
-  btn.textContent="⏳ جارٍ الطلب...";
-  navigator.geolocation.getCurrentPosition(
-   pos=>{loadPrayerTimes(pos.coords.latitude,pos.coords.longitude,"موقعك الحالي (GPS)");btn.remove();showToast("تم تفعيل الموقع بنجاح")},
-   ()=>{showToast("لم تتم الموافقة — فعّل الموقع من المتصفح أو اختر مدينتك من الإعدادات");btn.textContent="فعّل موقعي لمواقيت أدق"}
-  );
- };
+ btn.onclick=()=>{btn.textContent="⏳ جارٍ الطلب...";requestLocation(true);setTimeout(()=>{if(el("enable-location-btn"))btn.textContent="فعّل موقعي لمواقيت أدق"},12000)};
  sub.after(btn);
 }
 function loadPrayerTimes(lat,lng,cityLabel){
@@ -352,5 +480,5 @@ function toggleFavorite(item){
 document.addEventListener("DOMContentLoaded",()=>{
  buildShell();
  if(typeof renderPage==="function")renderPage();
- wirePlayer();initPrayerTimes();
+ wirePlayer();initLocation();
 });
