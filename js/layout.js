@@ -48,7 +48,7 @@ function injectFixes(){
   #search-results a:hover,#search-results a:focus{background:#0a6b4f;color:#fff2d5}
   #search-results small{display:block;color:#d3e2d9;font-weight:500;margin-top:2px}
   .search-box{position:relative}
-  #queue-menu{position:fixed;bottom:76px;left:16px;z-index:9998;width:min(380px,92vw);max-height:55vh;overflow:auto;background:#06382b;color:#f7f1df;border:1px solid #c9a961;border-radius:16px;padding:12px;box-shadow:0 16px 38px rgba(0,0,0,.4)}
+  #queue-menu{position:fixed;bottom:96px;left:16px;z-index:9998;width:min(380px,92vw);max-height:55vh;overflow:auto;background:#06382b;color:#f7f1df;border:1px solid #c9a961;border-radius:16px;padding:12px;box-shadow:0 16px 38px rgba(0,0,0,.4)}
   #queue-menu h3{color:#f3d98b;margin:2px 4px 10px}
   #queue-menu button{display:block;width:100%;text-align:right;padding:9px 10px;border-radius:10px;color:#f7f1df}
   #queue-menu button:hover,#queue-menu button.active{background:#0a6b4f;color:#fff2d5}
@@ -59,9 +59,7 @@ function injectFixes(){
     .mushaf-toolbar button,.mushaf-toolbar select,.mushaf-toolbar input{padding:3px 8px;font-size:.76rem}
   }
   @media(max-width:760px){
-    #player-bar .p-track{flex:0 1 118px}
-    #player-bar .p-controls{gap:4px}
-    #queue-menu{bottom:70px;left:8px}
+    #queue-menu{bottom:88px;left:8px}
   }`;
  document.head.appendChild(s);
 }
@@ -92,22 +90,28 @@ function buildShell(){
   <main id="main-col"><div id="page-content"></div></main>
   <footer id="site-footer"><div class="footer-grid"><div><div class="brand"><div class="brand-icon">۞</div><div><h1>زاد الآخرة</h1><span>زادك اليومي إلى الله</span></div></div><p>منصة إسلامية لنشر القرآن والسنة، زادك اليومي لطريق الآخرة.</p><p><a href="https://www.instagram.com/elghysh/" target="_blank" rel="noopener">إنستجرام @elghysh</a> · <a href="https://facebook.com/Accountant.maneger" target="_blank" rel="noopener">فيسبوك</a></p></div><div><h4>أقسام إضافية</h4><a href="khawatir.html">خواطر الشعراوي</a><a href="tilawat.html">المكتبة الصوتية</a><a href="adhan.html">مواقيت الصلاة</a><a href="azkar.html">الأذكار</a></div><div><h4>تواصل معنا</h4><a href="index.html">الرئيسية</a><a href="quran.html">القرآن الكريم</a><a href="ibtihalat.html">الابتهالات</a><a href="sadaqa.html">الصدقة الجارية</a></div></div><div class="footer-note">© 2026 زاد الآخرة — جميع الحقوق محفوظة · صدقة جارية لوجه الله تعالى</div><div class="visitor-counter" style="display:flex;align-items:center;justify-content:center;gap:8px;padding:0 0 14px;font-size:.82rem;color:#c9a961"><span class="vc-label">عدد زوار الموقع</span><img src="https://visitor-badge.laobi.icu/badge?page_id=saidelghysh.zad-elakhera&left_text=Visitors&left_color=0c1424&right_color=c9a961&format=true" alt="عداد زوار الموقع" loading="lazy" style="height:20px" onerror="this.style.display='none';document.getElementById('vc-fallback').style.display='inline'"><span id="vc-fallback" style="display:none;font-size:.78rem">تعذّر تحميل العداد الآن</span></div></footer>
   </div>
-  <div id="player-bar">
-    <div class="p-track"><img id="pt-cover" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23064e3b'/%3E%3Ctext x='50' y='66' font-size='46' text-anchor='middle' fill='%23e8c96a'%3E۞%3C/text%3E%3C/svg%3E" alt=""><div><div class="p-title" id="pt-title">لم يتم اختيار مقطع</div><div class="p-sub" id="pt-sub">زاد الآخرة</div></div></div>
+  <div id="player-bar" aria-label="مشغل الصوت">
+    <div class="p-track">
+      <div class="p-cover-wrap"><img id="pt-cover" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23064e3b'/%3E%3Ctext x='50' y='66' font-size='46' text-anchor='middle' fill='%23e8c96a'%3E۞%3C/text%3E%3C/svg%3E" alt=""><span class="p-eq" aria-hidden="true"><i></i><i></i><i></i></span></div>
+      <div class="p-track-text"><div class="p-title" id="pt-title">لم يتم اختيار مقطع</div><div class="p-sub" id="pt-sub">زاد الآخرة</div></div>
+    </div>
     <div class="p-center">
       <div class="p-controls">
-        <button id="p-shuffle" title="تشغيل عشوائي" aria-label="تشغيل عشوائي">⇄</button>
-        <button id="p-prev" title="السابق" aria-label="السابق">⏮</button>
-        <button id="p-play" title="تشغيل / إيقاف" aria-label="تشغيل / إيقاف">▶</button>
-        <button id="p-next" title="التالي" aria-label="التالي">⏭</button>
-        <button id="p-repeat" title="التكرار" aria-label="التكرار">↻</button>
+        <button id="p-shuffle" class="p-btn p-btn-sm" title="تشغيل عشوائي" aria-label="تشغيل عشوائي"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h4l10 12h2m0 0-3-3m3 3-3 3M20 6h-2l-3.2 3.8M4 18h4l2.6-3.1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button id="p-prev" class="p-btn" title="السابق" aria-label="السابق"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5v14M19 6.5v11L9.5 12Z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
+        <button id="p-play" class="p-btn-play" title="تشغيل / إيقاف" aria-label="تشغيل / إيقاف"></button>
+        <button id="p-next" class="p-btn" title="التالي" aria-label="التالي"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 5v14M5 6.5v11L14.5 12Z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
+        <button id="p-repeat" class="p-btn p-btn-sm" title="التكرار" aria-label="التكرار"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 3.5 20.5 7 17 10.5M20.5 7H8a4 4 0 0 0-4 4v1M7 20.5 3.5 17 7 13.5M3.5 17H16a4 4 0 0 0 4-4v-1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="p-repeat-one" aria-hidden="true">1</span></button>
       </div>
       <div class="p-progress"><span id="p-cur">00:00</span><div class="p-bar" id="p-bar" role="slider" aria-label="موضع التشغيل"><div class="p-bar-fill" id="p-bar-fill"></div></div><span id="p-dur">00:00</span></div>
     </div>
-    <div class="p-right"><span aria-hidden="true">♪</span><input type="range" id="p-volume" min="0" max="100" value="80" aria-label="مستوى الصوت"><button id="p-settings" aria-label="الإعدادات">⚙</button><button id="p-queue">قائمة التشغيل ▾</button></div>
+    <div class="p-right">
+      <div class="p-volume-wrap"><span class="p-vol-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4Z" fill="currentColor"/><path d="M15.5 9.5a4 4 0 0 1 0 5M18 7a7.5 7.5 0 0 1 0 10" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span><input type="range" id="p-volume" min="0" max="100" value="80" aria-label="مستوى الصوت"></div>
+      <button id="p-queue" title="قائمة التشغيل" aria-label="قائمة التشغيل"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h7M4.5 6h.01M4.5 12h.01M4.5 18h.01" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>القائمة</span></button>
+    </div>
   </div>`;
  document.body.prepend(shell);
- wireShare();wireSearch();
+ wireShare();wireSearch();syncPlayButtons();
 }
 
 function wireShare(){
@@ -148,10 +152,12 @@ function wireSearch(){
  document.addEventListener("click",e=>{if(!e.target.closest(".search-box"))box.hidden=true});
 }
 
+const ICON_PLAY='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5Z" fill="currentColor"/></svg>';
+const ICON_PAUSE='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="5" width="4" height="14" rx="1.2" fill="currentColor"/><rect x="13.5" y="5" width="4" height="14" rx="1.2" fill="currentColor"/></svg>';
 function syncPlayButtons(){
- const icon=audioEl.paused?"▶":"⏸";
- if(el("p-play"))el("p-play").textContent=icon;
- if(el("radio-play"))el("radio-play").textContent=radioPlaying?icon:"▶";
+ if(el("p-play")){el("p-play").innerHTML=audioEl.paused?ICON_PLAY:ICON_PAUSE;el("p-play").classList.remove("loading")}
+ const bar=el("player-bar");if(bar)bar.classList.toggle("is-playing",!audioEl.paused&&!!audioEl.src);
+ if(el("radio-play"))el("radio-play").textContent=radioPlaying?(audioEl.paused?"▶":"⏸"):"▶";
 }
 function playQueue(queue,index){
  currentQueue=queue;currentIndex=index;radioPlaying=false;
@@ -159,7 +165,7 @@ function playQueue(queue,index){
  audioEl.src=item.url;audioEl.load();
  if(el("pt-title"))el("pt-title").textContent=item.title;
  if(el("pt-sub"))el("pt-sub").textContent="⏳ جارٍ التحميل... "+(item.subtitle||"زاد الآخرة");
- if(el("p-play"))el("p-play").textContent="⏳";
+ if(el("p-play")){el("p-play").innerHTML="";el("p-play").classList.add("loading")}
  let settled=false;
  const onPlaying=()=>{settled=true;if(el("pt-sub"))el("pt-sub").textContent=item.subtitle||"زاد الآخرة";syncPlayButtons();audioEl.removeEventListener("playing",onPlaying)};
  audioEl.addEventListener("playing",onPlaying);
@@ -197,17 +203,16 @@ function tryRadioSource(i){
  if(p&&p.catch)p.catch(()=>{if(radioPlaying&&attempt===radioAttempt)tryRadioSource(i+1)});
 }
 function toggleRadio(){
- if(!radioPlaying){radioPlaying=true;currentQueue=[];currentIndex=-1;tryRadioSource(0);if(el("radio-play"))el("radio-play").textContent="⏸";if(el("p-play"))el("p-play").textContent="⏸"}
+ if(!radioPlaying){radioPlaying=true;currentQueue=[];currentIndex=-1;tryRadioSource(0);if(el("radio-play"))el("radio-play").textContent="⏸";if(el("p-play"))el("p-play").innerHTML=ICON_PAUSE}
  else{audioEl.pause();radioPlaying=false;syncPlayButtons()}
 }
 
 function wirePlayer(){
  on("p-play","onclick",togglePlay);on("p-next","onclick",playNext);on("p-prev","onclick",playPrev);
- on("p-settings","onclick",()=>location.href="settings.html");
  on("p-shuffle","onclick",()=>{shuffleOn=!shuffleOn;el("p-shuffle").classList.toggle("on",shuffleOn);showToast(shuffleOn?"التشغيل العشوائي يعمل":"التشغيل العشوائي متوقف")});
  on("p-repeat","onclick",()=>{
   repeatMode=(repeatMode+1)%3;el("p-repeat").classList.toggle("on",repeatMode>0);
-  el("p-repeat").textContent=repeatMode===1?"↻¹":"↻";
+  el("p-repeat").classList.toggle("one",repeatMode===1);
   showToast(repeatMode===0?"التكرار متوقف":repeatMode===1?"تكرار المقطع الحالي":"تكرار القائمة كلها");
  });
  on("p-queue","onclick",()=>{
