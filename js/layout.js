@@ -274,11 +274,20 @@ function initPrayerTimes(){
  if(saved){
   try{const loc=JSON.parse(saved);if(loc&&typeof loc.lat==="number"&&typeof loc.lng==="number"){loadPrayerTimes(loc.lat,loc.lng,loc.label||"موقع محفوظ");return}}catch(e){}
  }
- if(!navigator.geolocation){loadPrayerTimes(25.2854,51.5310,"الدوحة");return}
- navigator.geolocation.getCurrentPosition(
-  pos=>loadPrayerTimes(pos.coords.latitude,pos.coords.longitude,"موقعك الحالي (GPS)"),
-  ()=>{loadPrayerTimes(25.2854,51.5310,"الدوحة");showLocationPrompt()}
- );
+ /* Default is Doha (as in the reference design). GPS is used only if
+    permission was already granted, or when the visitor taps the button. */
+ loadPrayerTimes(25.2854,51.5310,"الدوحة");
+ showLocationPrompt();
+ if(navigator.geolocation&&navigator.permissions&&navigator.permissions.query){
+  navigator.permissions.query({name:"geolocation"}).then(st=>{
+   if(st.state==="granted"){
+    navigator.geolocation.getCurrentPosition(
+     pos=>{loadPrayerTimes(pos.coords.latitude,pos.coords.longitude,"موقعك الحالي (GPS)");const b=el("enable-location-btn");if(b)b.remove()},
+     ()=>{}
+    );
+   }
+  }).catch(()=>{});
+ }
 }
 function showLocationPrompt(){
  const sub=el("prayer-location");if(!sub||el("enable-location-btn"))return;
