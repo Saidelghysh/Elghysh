@@ -80,7 +80,7 @@ function buildShell(){
   <div id="content-wrap">
   <div class="topbar">
     <div class="topbar-icons">
-      <button class="top-icon-btn" id="settings-btn" aria-label="الإعدادات" onclick="location.href='settings.html'">⚙</button>
+      <button class="top-icon-btn" id="settings-btn" aria-label="الإعدادات" onclick="zadGo('settings.html')">⚙</button>
       <a class="top-icon-btn" href="adhan.html" aria-label="مواقيت الصلاة">☾</a>
       <button class="top-icon-btn" id="share-site" aria-label="مشاركة الموقع">↗</button>
     </div>
@@ -179,7 +179,7 @@ function wireSearch(){
  }
  input.addEventListener("input",render);
  input.addEventListener("keydown",e=>{
-  if(e.key==="Enter"){const a=box.querySelector("a");if(a)location.href=a.getAttribute("href")}
+  if(e.key==="Enter"){const a=box.querySelector("a");if(a)zadGo(a.getAttribute("href"))}
   if(e.key==="Escape"){box.hidden=true;input.blur()}
  });
  document.addEventListener("click",e=>{if(!e.target.closest(".search-box"))box.hidden=true});
@@ -192,8 +192,9 @@ function syncPlayButtons(){
  const bar=el("player-bar");if(bar)bar.classList.toggle("is-playing",!audioEl.paused&&!!audioEl.src);
  if(el("radio-play"))el("radio-play").textContent=radioPlaying?(audioEl.paused?"▶":"⏸"):"▶";
 }
+function setRadioFlag(on){try{on?sessionStorage.setItem("zad_radio_playing","1"):sessionStorage.removeItem("zad_radio_playing")}catch(e){}}
 function playQueue(queue,index){
- currentQueue=queue;currentIndex=index;radioPlaying=false;
+ currentQueue=queue;currentIndex=index;radioPlaying=false;setRadioFlag(false);
  const item=queue[index];if(!item)return Promise.resolve();
  audioEl.src=item.url;audioEl.load();
  if(el("pt-title"))el("pt-title").textContent=item.title;
@@ -221,8 +222,8 @@ function playNext(){
 function playPrev(){if(currentIndex>0)playQueue(currentQueue,currentIndex-1)}
 function togglePlay(){
  if(!audioEl.src){showToast("اختر مقطعًا أو شغّل الإذاعة أولًا");return}
- if(audioEl.paused)audioEl.play().then(syncPlayButtons).catch(()=>{showToast("تعذّر تشغيل الصوت الآن");syncPlayButtons()});
- else{audioEl.pause();syncPlayButtons()}
+ if(audioEl.paused)audioEl.play().then(()=>{if(radioPlaying)setRadioFlag(true);syncPlayButtons()}).catch(()=>{showToast("تعذّر تشغيل الصوت الآن");syncPlayButtons()});
+ else{audioEl.pause();if(radioPlaying)setRadioFlag(false);syncPlayButtons()}
 }
 
 function tryRadioSource(i){
@@ -233,11 +234,11 @@ function tryRadioSource(i){
  if(el("pt-title"))el("pt-title").textContent="إذاعة القرآن الكريم من القاهرة";
  if(el("pt-sub"))el("pt-sub").textContent="بث مباشر — جارٍ الاتصال...";
  const p=audioEl.play();
- if(p&&p.catch)p.catch(()=>{if(radioPlaying&&attempt===radioAttempt)tryRadioSource(i+1)});
+ if(p&&p.catch)p.catch(err=>{if(!radioPlaying||attempt!==radioAttempt)return;if(err&&err.name==="NotAllowedError"){radioPlaying=false;setRadioFlag(false);syncPlayButtons();showToast("اضغط تشغيل لاستئناف إذاعة القرآن الكريم")}else tryRadioSource(i+1)});
 }
 function toggleRadio(){
- if(!radioPlaying){radioPlaying=true;currentQueue=[];currentIndex=-1;tryRadioSource(0);if(el("radio-play"))el("radio-play").textContent="⏸";if(el("p-play"))el("p-play").innerHTML=ICON_PAUSE}
- else{audioEl.pause();radioPlaying=false;syncPlayButtons()}
+ if(!radioPlaying){radioPlaying=true;setRadioFlag(true);currentQueue=[];currentIndex=-1;tryRadioSource(0);if(el("radio-play"))el("radio-play").textContent="⏸";if(el("p-play"))el("p-play").innerHTML=ICON_PAUSE}
+ else{audioEl.pause();radioPlaying=false;setRadioFlag(false);syncPlayButtons()}
 }
 
 function wirePlayer(){
@@ -282,8 +283,14 @@ function wirePlayer(){
   else if(currentIndex<currentQueue.length-1||shuffleOn||repeatMode===2)playNext();
   else syncPlayButtons();
  });
+}
+function wirePageControls(){
  on("radio-play","onclick",toggleRadio);
- on("listen-adhan-btn","onclick",()=>location.href="adhan.html#muezzins");
+ on("listen-adhan-btn","onclick",()=>zadGo("adhan.html#muezzins"));
+ document.querySelectorAll('[onclick*="location.href"]').forEach(n=>{
+  const m=(n.getAttribute("onclick")||"").match(/location\.href\s*=\s*['"]([^'"]+)['"]/);
+  if(m){n.removeAttribute("onclick");n.addEventListener("click",()=>zadGo(m[1]))}
+ });
 
  const dailyBtn=el("daily-audio-btn"),dailyNote=el("daily-audio-note");
  if(dailyBtn){
@@ -302,6 +309,86 @@ function wirePlayer(){
    if(sel&&[...sel.options].some(o=>o.value===def)&&sel.value!==def){sel.value=def;sel.dispatchEvent(new Event("change"))}
   });
  }
+ syncPlayButtons();
+}
+
+/* ===== Soft navigation: keep the audio element (and radio) alive =====
+   Internal page links swap only #page-content instead of reloading the
+   whole document, so the Cairo Qur'an radio keeps playing while moving
+   between pages. Any failure falls back to a normal full navigation. */
+let zadNavigating=false;
+const zadLoadedScripts=new Set();
+function isInternalPage(u){return u.origin===location.origin&&/\.html$/.test(u.pathname)}
+function zadGo(href){softNavigate(href)}
+function loadScriptOnce(src){
+ const key=src.split("?")[0];
+ if(zadLoadedScripts.has(key))return Promise.resolve();
+ if([...document.scripts].some(sc=>sc.src&&sc.src.split("?")[0]===key)){zadLoadedScripts.add(key);return Promise.resolve()}
+ return new Promise((resolve,reject)=>{
+  const sc=document.createElement("script");sc.src=src;
+  sc.onload=()=>{zadLoadedScripts.add(key);resolve()};
+  sc.onerror=reject;document.body.appendChild(sc);
+ });
+}
+async function softNavigate(href,push=true){
+ const url=new URL(href,location.href);
+ if(!isInternalPage(url)){location.href=url.href;return}
+ if(url.pathname===location.pathname&&url.search===location.search){
+  if(url.hash){const t=document.querySelector(url.hash);if(t)t.scrollIntoView()}
+  return;
+ }
+ if(zadNavigating)return;zadNavigating=true;
+ try{
+  const res=await fetch(url.href);
+  if(!res.ok)throw new Error("nav "+res.status);
+  const doc=new DOMParser().parseFromString(await res.text(),"text/html");
+  for(const sc of doc.querySelectorAll("script[src]")){
+   const src=new URL(sc.getAttribute("src"),url).href;
+   if(!/\/js\/layout\.js/.test(src))await loadScriptOnce(src);
+  }
+  let render=null;
+  for(const sc of doc.querySelectorAll("script:not([src])")){
+   if(sc.type&&sc.type!=="text/javascript")continue;
+   const fn=new Function(sc.textContent+"\n;return typeof renderPage===\"function\"?renderPage:null;")();
+   if(fn)render=fn;
+  }
+  if(!render)throw new Error("no renderPage");
+  document.querySelectorAll("style[data-zad-page-style]").forEach(n=>n.remove());
+  doc.querySelectorAll("head style").forEach(st=>{const c=st.cloneNode(true);c.dataset.zadPageStyle="1";document.head.appendChild(c)});
+  document.title=doc.title||document.title;
+  const dm=doc.querySelector('meta[name="description"]'),cm=document.querySelector('meta[name="description"]');
+  if(dm&&cm)cm.setAttribute("content",dm.getAttribute("content")||"");
+  if(push)history.pushState({zadSoft:true},"",url.href);
+  const current=url.pathname.split("/").pop()||"index.html";
+  document.body.classList.toggle("home-page",current==="index.html");
+  document.body.classList.toggle("inner-page",current!=="index.html");
+  document.querySelectorAll(".nav-links a").forEach(a=>a.classList.toggle("active",a.getAttribute("href")===current));
+  el("page-content").innerHTML="";
+  render();
+  wirePageControls();
+  if(el("prayer-list")){zadPrayerKey="";applyLocation(zadLoc.lat,zadLoc.lng,zadLoc.city,zadLoc.source);if(zadLoc.source==="default")showLocationPrompt()}
+  if(url.hash){const t=document.querySelector(url.hash);if(t)t.scrollIntoView();else window.scrollTo(0,0)}
+  else window.scrollTo(0,0);
+  syncPlayButtons();
+ }catch(e){
+  location.href=url.href;
+ }finally{zadNavigating=false}
+}
+function initSoftNav(){
+ document.addEventListener("click",e=>{
+  if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+  const a=e.target.closest?e.target.closest("a[href]"):null;
+  if(!a||a.hasAttribute("download"))return;
+  if(a.target&&a.target!=="_self")return;
+  const url=new URL(a.getAttribute("href"),location.href);
+  if(!isInternalPage(url))return;
+  e.preventDefault();softNavigate(url.href);
+ });
+ window.addEventListener("popstate",()=>softNavigate(location.href,false));
+}
+function resumeRadioIfNeeded(){
+ let on=false;try{on=sessionStorage.getItem("zad_radio_playing")==="1"}catch(e){}
+ if(on&&!radioPlaying)toggleRadio();
 }
 
 /* ===== Location on first open + weather capsule =====
@@ -479,5 +566,5 @@ function toggleFavorite(item){
 document.addEventListener("DOMContentLoaded",()=>{
  buildShell();
  if(typeof renderPage==="function")renderPage();
- wirePlayer();initLocation();
+ wirePlayer();wirePageControls();initSoftNav();initLocation();resumeRadioIfNeeded();
 });
