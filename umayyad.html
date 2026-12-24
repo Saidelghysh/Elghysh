@@ -23,6 +23,11 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "تلاوات المسجد الأموي | زاد الآخرة", "description": "تلاوات موثقة من المسجد الأموي بدمشق بأصوات المنشاوي وعبد الباسط ومصطفى إسماعيل والشعشاعي، تعمل داخل موقع زاد الآخرة.", "url": "https://saidelghysh.github.io/Elghysh/umayyad.html", "inLanguage": "ar"}</script>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🕌</text></svg>">
 <link rel="stylesheet" href="css/style.css">
+<style>
+.umayyad-banner{margin:0 0 22px;border:1px solid rgba(201,169,97,.5);border-radius:18px;overflow:hidden;background:#04231a;box-shadow:0 14px 34px rgba(0,0,0,.28)}
+.umayyad-banner img{display:block;width:100%;height:auto}
+@media (max-width:640px){.umayyad-banner{border-radius:12px;margin-bottom:16px}}
+</style>
 </head>
 <body>
 
@@ -31,6 +36,9 @@ function renderPage(){
   const c=document.getElementById("page-content");
   const total=Object.values(UMAYYAD).reduce((a,v)=>a+v.length,0);
   c.innerHTML=`
+    <figure class="umayyad-banner">
+      <img src="images/umayyad-mosque-sunset.svg" alt="الجامع الأموي بدمشق وقت الغروب بتصميم موقع زاد الآخرة الزمردي والذهبي" width="1600" height="761" fetchpriority="high">
+    </figure>
     <div class="page-heading">
       <h1>تلاوات المسجد الأموي</h1>
       <p>${total} تلاوة من رحاب الجامع الأموي بدمشق بأصوات العظماء — نفس مجموعة تطبيق زاد الآخرة الموثقة المصدر، وكلها تعمل داخل الموقع</p>
