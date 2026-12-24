@@ -75,7 +75,6 @@ function buildShell(){
     <nav class="nav-links">${NAV_ITEMS.map(it=>`<a href="${it.href}" class="${current===it.href?"active":""}"><span class="nav-ico">${it.icon}</span><span>${it.label}</span></a>`).join("")}</nav>
     <div class="sidebar-foot">
       <a class="app-download" href="https://github.com/Saidelghysh/Zad-Elakhera-Releases/releases/latest/download/app-release.apk">⬇ تحميل التطبيق</a>
-      <p>صدقة جارية على روح الحاج عبد الحميد إبراهيم الغايش، ولكل من نشرها وانتفع بها</p>
     </div>
   </aside>
   <div id="content-wrap">
