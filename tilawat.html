@@ -88,6 +88,13 @@ function renderPage(){
     return row;
   }
 
+  let picksShown=24, fullShown=40;
+  function moreBtn(remaining,fn){
+    const b=document.createElement("button");b.type="button";b.className="more-btn";
+    b.textContent="عرض المزيد ("+remaining+" متبقٍ)";
+    b.style.cssText="display:block;margin:12px auto;padding:10px 28px;border-radius:999px;border:1px solid var(--gold,#c9a961);background:transparent;color:var(--gold-light,#e3cb8f);cursor:pointer;font-family:inherit;font-size:15px";
+    b.onclick=fn; return b;
+  }
   function renderPicks(){
     const list = document.getElementById("tilawat-list");
     const fid = filter.value;
@@ -104,10 +111,15 @@ function renderPage(){
     });
     list.innerHTML = "";
     if(!filtered.length){ list.innerHTML = `<div class="empty-msg">لا توجد نتائج مطابقة لبحثك</div>`; return; }
-    filtered.forEach((p, idx)=>{
+    const searching = q || fid;
+    const shown = searching ? filtered.length : Math.min(picksShown, filtered.length);
+    const frag=document.createDocumentFragment();
+    filtered.slice(0,shown).forEach((p, idx)=>{
       const r = RECITERS.find(x=>x.id===p.rid);
-      list.appendChild(rowEl(p.num, `سورة ${SURAHS[p.num-1][0]}`, r.name, queue, idx));
+      frag.appendChild(rowEl(p.num, `سورة ${SURAHS[p.num-1][0]}`, r.name, queue, idx));
     });
+    list.appendChild(frag);
+    if(shown<filtered.length) list.appendChild(moreBtn(filtered.length-shown, ()=>{picksShown+=48;renderPicks();}));
   }
 
   function renderLaithi(){
@@ -133,13 +145,13 @@ function renderPage(){
     const q = document.getElementById("full-search").value.trim();
     const queue = SURAHS.map((s,i)=>({title:`سورة ${s[0]}`, subtitle:r.name, url:surahAudioUrl(rid,i+1)}));
     list.innerHTML = "";
-    let shown = 0;
-    SURAHS.forEach((s,i)=>{
-      if(q && !s[0].includes(q)) return;
-      shown++;
-      list.appendChild(rowEl(i+1, `سورة ${s[0]}`, `${s[1]} آية · ${s[2]} · ${r.name}`, queue, i));
-    });
-    if(!shown) list.innerHTML = `<div class="empty-msg">لا توجد سورة مطابقة لبحثك</div>`;
+    const hits=SURAHS.map((s,i)=>({s,i})).filter(({s})=>!q||s[0].includes(q));
+    if(!hits.length){ list.innerHTML = `<div class="empty-msg">لا توجد سورة مطابقة لبحثك</div>`; return; }
+    const shown = q ? hits.length : Math.min(fullShown, hits.length);
+    const frag=document.createDocumentFragment();
+    hits.slice(0,shown).forEach(({s,i})=>frag.appendChild(rowEl(i+1, `سورة ${s[0]}`, `${s[1]} آية · ${s[2]} · ${r.name}`, queue, i)));
+    list.appendChild(frag);
+    if(shown<hits.length) list.appendChild(moreBtn(hits.length-shown, ()=>{fullShown+=60;renderFull();}));
   }
 
   filter.onchange = ()=>{

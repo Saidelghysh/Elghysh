@@ -52,6 +52,30 @@ function renderPage(){
     return URL.createObjectURL(new Blob([bytes],{type:"audio/mp4"}));
   }
   window.loadChunkedAudio=loadChunkedAudio;
+  function makeRow(body,name,item,idx){
+    const row=document.createElement("div");row.className="row-item";row.dataset.title=item.title;
+    row.innerHTML=`<div class="row-left"><div class="row-num">${idx+1}</div><div><div class="row-title">${item.title}</div><div class="row-sub">${name}</div></div></div><div class="row-play">▶</div>`;
+    row.onclick=async()=>{ if(item.chunks&&!item.url){ row.querySelector(".row-play").textContent="…"; item.url=await loadChunkedAudio(item.chunks); row.querySelector(".row-play").textContent="▶"; } playQueue(body._queue,idx); };
+    return row;
+  }
+  function renderRows(body,name){
+    const q=document.getElementById("rare-search").value.trim();
+    const hits=body._queue.map((item,idx)=>({item,idx})).filter(({item})=>!q||item.title.includes(q)||name.includes(q));
+    body.querySelectorAll(".row-item,.more-btn").forEach(r=>r.remove());
+    const start=body._shown||0, end=Math.min(start+(start?60:40),hits.length);
+    const frag=document.createDocumentFragment();
+    hits.slice(0,end).forEach(({item,idx})=>frag.appendChild(makeRow(body,name,item,idx)));
+    body.appendChild(frag);
+    body._shown=end;
+    if(end<hits.length){
+      const more=document.createElement("button");more.type="button";more.className="more-btn";
+      more.textContent="عرض المزيد ("+(hits.length-end)+" متبقٍ)";
+      more.style.cssText="display:block;margin:12px auto;padding:10px 28px;border-radius:999px;border:1px solid var(--gold,#c9a961);background:transparent;color:var(--gold-light,#e3cb8f);cursor:pointer;font-family:inherit;font-size:15px";
+      more.onclick=()=>renderRows(body,name);
+      body.appendChild(more);
+    }
+    return hits.length;
+  }
   const allGroups=[...RARE_COLLECTIONS];
   if(typeof RARE_CUSTOM!=="undefined")Object.keys(RARE_CUSTOM).forEach(n=>{ if(!allGroups.some(g=>g[0]===n))allGroups.push([n,""]); });
   allGroups.forEach(([name,id],gi)=>{
@@ -66,22 +90,25 @@ function renderPage(){
       if(body.hidden||cache[id])return;
       cache[id]=true;
       try{
-        const d=id?await (await fetch("https://archive.org/metadata/"+id)).json():{files:[]};
-        let files=(d.files||[]).filter(f=>/\.(mp3|ogg|m4a)$/i.test(f.name));
-        const mp3names=new Set(files.filter(f=>/\.mp3$/i.test(f.name)).map(f=>f.name.replace(/\.mp3$/i,"")));
-        files=files.filter(f=>/\.mp3$/i.test(f.name)||!mp3names.has(f.name.replace(/\.(ogg|m4a)$/i,"")));
+        let files=[];
+        if(id){
+          try{
+            const slim=await (await fetch("data/rare/"+encodeURIComponent(id)+".json")).json();
+            files=slim.map(([title,name])=>({title,name}));
+          }catch(e){
+            const d=await (await fetch("https://archive.org/metadata/"+id)).json();
+            files=(d.files||[]).filter(f=>/\.(mp3|ogg|m4a)$/i.test(f.name));
+            const mp3names=new Set(files.filter(f=>/\.mp3$/i.test(f.name)).map(f=>f.name.replace(/\.mp3$/i,"")));
+            files=files.filter(f=>/\.mp3$/i.test(f.name)||!mp3names.has(f.name.replace(/\.(ogg|m4a)$/i,"")));
+          }
+        }
         const custom=(typeof RARE_CUSTOM!=="undefined"&&RARE_CUSTOM[name])||[];
         const queue=[...custom.map(t=>({title:t.title,subtitle:name+" — تسجيل نادر",url:t.id?"https://archive.org/download/"+t.id+"/"+encodeURIComponent(t.file):"",chunks:t.chunks||0})),...files.map(f=>({title:cleanTitle(f),subtitle:name+" — تسجيل نادر",url:"https://archive.org/download/"+id+"/"+encodeURIComponent(f.name)}))];
         body.innerHTML="";
-        const count=document.createElement("div");count.className="group-count";count.textContent=queue.length+" تسجيلًا"+(queue.length>300?" — يُعرض أول 300، واستخدم البحث للوصول لأي تلاوة":"");
+        const count=document.createElement("div");count.className="group-count";count.textContent=queue.length+" تسجيلًا";
         body.appendChild(count);
-        queue.slice(0,300).forEach((q,idx)=>{
-          const row=document.createElement("div");row.className="row-item";row.dataset.title=q.title;
-          row.innerHTML=`<div class="row-left"><div class="row-num">${idx+1}</div><div><div class="row-title">${q.title}</div><div class="row-sub">${name}</div></div></div><div class="row-play">▶</div>`;
-          row.onclick=async()=>{ if(q.chunks&&!q.url){ row.querySelector(".row-play").textContent="…"; q.url=await loadChunkedAudio(q.chunks); row.querySelector(".row-play").textContent="▶"; } playQueue(queue,idx); };
-          body.appendChild(row);
-        });
-        body._queue=queue;
+        body._queue=queue; body._shown=0;
+        renderRows(body,name);
         applySearch();
       }catch(e){
         body.innerHTML=`<div class="empty-msg">تعذّر تحميل التسجيلات الآن، تحقق من الاتصال وحاول مرة أخرى</div>`;
@@ -94,16 +121,9 @@ function renderPage(){
     document.querySelectorAll(".reciter-group").forEach(g=>{
       const body=g.querySelector(".group-body");
       if(body&&body._queue&&!body.hidden){
-        const name=g.dataset.name;
-        const hits=body._queue.map((item,idx)=>({item,idx})).filter(({item})=>!q||item.title.includes(q)||name.includes(q)).slice(0,300);
-        body.querySelectorAll(".row-item").forEach(r=>r.remove());
-        hits.forEach(({item,idx})=>{
-          const row=document.createElement("div");row.className="row-item";row.dataset.title=item.title;
-          row.innerHTML=`<div class="row-left"><div class="row-num">${idx+1}</div><div><div class="row-title">${item.title}</div><div class="row-sub">${name}</div></div></div><div class="row-play">▶</div>`;
-          row.onclick=async()=>{ if(item.chunks&&!item.url){ row.querySelector(".row-play").textContent="…"; item.url=await loadChunkedAudio(item.chunks); row.querySelector(".row-play").textContent="▶"; } playQueue(body._queue,idx); };
-          body.appendChild(row);
-        });
-        g.style.display=hits.length?"":"none";
+        body._shown=0;
+        const n=renderRows(body,g.dataset.name);
+        g.style.display=n?"":"none";
       }else{
         g.style.display=(!q||g.dataset.name.includes(q))?"":"none";
       }
